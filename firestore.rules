@@ -1,0 +1,134 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidFilterPreset(val) {
+      return val is string && val in [
+        'ORIGINAL', 'ROSE_SEDA', 'CHAMPAGNE', 'NOIR', 'TERCIOPELO', 'ENSUENO', 'PAISAJE'
+      ];
+    }
+
+    function isValidCloudPreset(data, ownerUid) {
+      return data.userId is string && data.userId == ownerUid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 50 &&
+             isValidFilterPreset(data.filterPreset) &&
+             data.brightness is number && data.brightness >= -0.4 && data.brightness <= 0.4 &&
+             data.contrast is number && data.contrast >= 0.6 && data.contrast <= 1.6 &&
+             data.saturation is number && data.saturation >= 0.0 && data.saturation <= 2.0 &&
+             data.warmth is number && data.warmth >= -1.0 && data.warmth <= 1.0 &&
+             data.vignette is number && data.vignette >= 0.0 && data.vignette <= 0.75 &&
+             data.iso is int && data.iso >= 50 && data.iso <= 3200 &&
+             data.wbKelvin is int && data.wbKelvin >= 2500 && data.wbKelvin <= 8500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidCloudPreferences(data, ownerUid) {
+      return data.userId is string && data.userId == ownerUid &&
+             data.gridEnabled is bool &&
+             data.hevcEnabled is bool &&
+             data.hrMotorEnabled is bool &&
+             data.mirrorSelfie is bool &&
+             data.histogramEnabled is bool &&
+             data.cleanViewfinder is bool &&
+             data.aspectRatio is string && data.aspectRatio in ['RATIO_4_3', 'RATIO_16_9', 'RATIO_1_1', 'FULL'] &&
+             data.timerMode is string && data.timerMode in ['OFF', 'SEC_3', 'SEC_10'] &&
+             data.photoResolution is string && data.photoResolution in ['UHD_4K', 'HD_24MP', 'ECO_12MP'] &&
+             data.videoResolution is string && data.videoResolution in ['UHD_60', 'FHD_1080', 'ECO_720'] &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // User-owned camera & editor presets
+    match /users/{userId}/presets/{presetId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(presetId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(presetId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'filterPreset', 'brightness', 'contrast',
+                         'saturation', 'warmth', 'vignette', 'iso', 'wbKelvin',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'filterPreset', 'brightness', 'contrast',
+                         'saturation', 'warmth', 'vignette', 'iso', 'wbKelvin',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidCloudPreset(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(presetId) &&
+                       isValidCloudPreset(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'filterPreset', 'brightness', 'contrast',
+                         'saturation', 'warmth', 'vignette', 'iso', 'wbKelvin', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(presetId);
+    }
+
+    // User-owned synced camera preferences (single 'default' document)
+    match /users/{userId}/preferences/{prefId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(prefId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(prefId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'gridEnabled', 'hevcEnabled', 'hrMotorEnabled',
+                         'mirrorSelfie', 'histogramEnabled', 'cleanViewfinder',
+                         'aspectRatio', 'timerMode', 'photoResolution', 'videoResolution',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'gridEnabled', 'hevcEnabled', 'hrMotorEnabled',
+                         'mirrorSelfie', 'histogramEnabled', 'cleanViewfinder',
+                         'aspectRatio', 'timerMode', 'photoResolution', 'videoResolution',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidCloudPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(prefId) &&
+                       isValidCloudPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'gridEnabled', 'hevcEnabled', 'hrMotorEnabled',
+                         'mirrorSelfie', 'histogramEnabled', 'cleanViewfinder',
+                         'aspectRatio', 'timerMode', 'photoResolution', 'videoResolution',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(prefId);
+    }
+  }
+}

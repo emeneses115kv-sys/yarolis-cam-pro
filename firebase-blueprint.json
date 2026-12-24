@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "CloudPreset": {
+      "title": "CloudPreset",
+      "description": "User-saved photo editor and camera preset synced across devices via Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the saved preset (1-50 characters)."
+        },
+        "filterPreset": {
+          "type": "string",
+          "enum": [
+            "ORIGINAL",
+            "ROSE_SEDA",
+            "CHAMPAGNE",
+            "NOIR",
+            "TERCIOPELO",
+            "ENSUENO",
+            "PAISAJE"
+          ],
+          "description": "Base filter preset identifier."
+        },
+        "brightness": {
+          "type": "number",
+          "description": "Brightness adjustment between -0.4 and 0.4."
+        },
+        "contrast": {
+          "type": "number",
+          "description": "Contrast adjustment between 0.6 and 1.6."
+        },
+        "saturation": {
+          "type": "number",
+          "description": "Saturation adjustment between 0.0 and 2.0."
+        },
+        "warmth": {
+          "type": "number",
+          "description": "Warmth adjustment between -1.0 and 1.0."
+        },
+        "vignette": {
+          "type": "number",
+          "description": "Vignette intensity between 0.0 and 0.75."
+        },
+        "iso": {
+          "type": "integer",
+          "description": "Manual ISO value between 50 and 3200."
+        },
+        "wbKelvin": {
+          "type": "integer",
+          "description": "Manual white balance in Kelvin between 2500 and 8500."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "filterPreset",
+        "brightness",
+        "contrast",
+        "saturation",
+        "warmth",
+        "vignette",
+        "iso",
+        "wbKelvin",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudPreferences": {
+      "title": "CloudPreferences",
+      "description": "Per-user camera preferences synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "gridEnabled": {
+          "type": "boolean",
+          "description": "Whether the 3x3 rule-of-thirds grid is enabled."
+        },
+        "hevcEnabled": {
+          "type": "boolean",
+          "description": "Whether HEVC video capture is enabled."
+        },
+        "hrMotorEnabled": {
+          "type": "boolean",
+          "description": "Whether high-resolution upscaling engine is enabled."
+        },
+        "mirrorSelfie": {
+          "type": "boolean",
+          "description": "Whether front camera selfies are mirrored."
+        },
+        "histogramEnabled": {
+          "type": "boolean",
+          "description": "Whether the live histogram overlay is enabled."
+        },
+        "cleanViewfinder": {
+          "type": "boolean",
+          "description": "Whether clean minimal viewfinder mode is enabled."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["RATIO_4_3", "RATIO_16_9", "RATIO_1_1", "FULL"],
+          "description": "Preferred viewfinder aspect ratio."
+        },
+        "timerMode": {
+          "type": "string",
+          "enum": ["OFF", "SEC_3", "SEC_10"],
+          "description": "Preferred shutter countdown timer."
+        },
+        "photoResolution": {
+          "type": "string",
+          "enum": ["UHD_4K", "HD_24MP", "ECO_12MP"],
+          "description": "Preferred photo resolution mode."
+        },
+        "videoResolution": {
+          "type": "string",
+          "enum": ["UHD_60", "FHD_1080", "ECO_720"],
+          "description": "Preferred video resolution mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "gridEnabled",
+        "hevcEnabled",
+        "hrMotorEnabled",
+        "mirrorSelfie",
+        "histogramEnabled",
+        "cleanViewfinder",
+        "aspectRatio",
+        "timerMode",
+        "photoResolution",
+        "videoResolution",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/presets/{presetId}": {
+      "schema": { "$ref": "#/entities/CloudPreset" },
+      "description": "User-owned camera and editor presets isolated per authenticated user."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/CloudPreferences" },
+      "description": "User-owned synced camera preferences isolated per authenticated user."
+    }
+  }
+}

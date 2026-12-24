@@ -1,0 +1,2336 @@
+<!DOCTYPE html><html lang="es" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yarolis Cam Pro — Visor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ad944622ae567e43===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FF4A8E',
+        'success': '#4ADE80',
+        'warning': '#FBBF24',
+        'danger': '#F87171',
+        'light-primary': '#006875',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00E5FF',
+        'light-on-primary-container': '#001F24',
+        'light-secondary': '#B60059',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E1',
+        'light-on-secondary-container': '#65002F',
+        'light-tertiary': '#765A00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C22',
+        'light-surface': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FD',
+        'light-surface-container': '#ECEDF7',
+        'light-surface-container-high': '#E6E8F2',
+        'light-on-surface': '#191C22',
+        'light-on-surface-variant': '#3B494C',
+        'light-outline': '#6B7A7D',
+        'light-outline-variant': '#BAC9CC',
+        'dark-primary': '#00E5FF',
+        'dark-on-primary': '#001F24',
+        'dark-primary-container': '#004F58',
+        'dark-on-primary-container': '#9CF0FF',
+        'dark-secondary': '#FF4A8E',
+        'dark-on-secondary': '#0B0E15',
+        'dark-secondary-container': '#65002F',
+        'dark-on-secondary-container': '#FFD9E1',
+        'dark-tertiary': '#FFEAC0',
+        'dark-on-tertiary': '#3E2E00',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#10131A',
+        'dark-on-background': '#E0E2EC',
+        'dark-surface': '#10131A',
+        'dark-surface-container-lowest': '#0B0E15',
+        'dark-surface-container-low': '#191C22',
+        'dark-surface-container': '#1D2027',
+        'dark-surface-container-high': '#272A31',
+        'dark-surface-container-highest': '#32353C',
+        'dark-on-surface': '#E0E2EC',
+        'dark-on-surface-variant': '#BAC9CC',
+        'dark-outline': '#849396',
+        'dark-outline-variant': '#3B494C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .emoji-glyph { font-family: 'Noto Color Emoji', sans-serif; }
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes focusPulse {
+      0% { transform: scale(1.08); opacity: 0.65; }
+      50% { transform: scale(0.96); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes chipPop {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .panel-animate:not([hidden]) {
+      animation: panelReveal 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .af-pulse {
+      animation: focusPulse 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .emoji-pop {
+      animation: chipPop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tactile-btn {
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .tactile-btn:active {
+      transform: scale(0.94);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-animate:not([hidden]), .af-pulse, .emoji-pop { animation: none !important; }
+      .tactile-btn:active { transform: none !important; }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"].lumiere-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+    input[type="range"].lumiere-range::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(235, 224, 227, 0.22);
+    }
+    input[type="range"].lumiere-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #00E5FF;
+      border: 2px solid #10131A;
+      margin-top: -6.5px;
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.45);
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+    input[type="range"].lumiere-range::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.24);
+    }
+    .pro-shutter-glow {
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.28), 0 0 14px rgba(255, 74, 142, 0.22);
+    }
+    .mode-active-neon {
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35), inset 0 0 8px rgba(0, 229, 255, 0.16);
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+    }
+    .brand-wordmark-shell {
+      box-shadow:
+        0 4px 20px rgba(11, 14, 21, 0.65),
+        0 0 18px rgba(0, 229, 255, 0.14),
+        0 0 12px rgba(255, 74, 142, 0.10),
+        inset 0 1px 0 rgba(224, 226, 236, 0.10);
+    }
+    .brand-pro-glow {
+      text-shadow: 0 0 12px rgba(255, 74, 142, 0.45);
+    }
+    @keyframes flashNeonPulse {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(0, 229, 255, 0.22), inset 0 0 6px rgba(0, 229, 255, 0.10);
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(0, 229, 255, 0.55), inset 0 0 10px rgba(0, 229, 255, 0.24);
+      }
+    }
+    @keyframes flashNeonOnPulse {
+      0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 74, 142, 0.26), 0 0 4px rgba(0, 229, 255, 0.16);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(255, 74, 142, 0.62), 0 0 10px rgba(0, 229, 255, 0.32), inset 0 0 8px rgba(255, 74, 142, 0.22);
+      }
+    }
+    .flash-neon-auto {
+      animation: flashNeonPulse 2.1s ease-in-out infinite;
+    }
+    .flash-neon-on {
+      animation: flashNeonOnPulse 1.5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flash-neon-auto, .flash-neon-on { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div id="camera-shell" class="relative min-h-[100dvh] w-full max-w-[440px] sm:max-w-[480px] mx-auto bg-dark-surface-container-lowest overflow-hidden flex flex-col justify-between">
+
+    <!-- Live Viewfinder Stage -->
+    <div class="absolute inset-0 z-0">
+      <img id="viewfinder-feed" src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Live camera viewfinder portrait preview" class="w-full h-full object-cover object-center transition-transform duration-surface-enter ease-surface-enter" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+      <!-- Luminous high-contrast top & bottom gradient scrims -->
+      <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-dark-surface-container-lowest/80 via-dark-surface-container-lowest/30 to-transparent pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-dark-surface-container-lowest/95 via-dark-surface-container-lowest/65 to-transparent pointer-events-none"></div>
+
+      <!-- Real-time Virtual Studio Lighting Effect Overlay -->
+      <div id="studio-light-overlay" class="absolute inset-0 pointer-events-none transition-all duration-300" style="opacity: 0.75; background: radial-gradient(circle at 50% 38%, rgba(0, 229, 255, 0.14) 0%, rgba(255, 74, 142, 0.08) 38%, transparent 72%);"></div>
+
+      <!-- Real-time Depth of Field (Background / Foreground Blur) Overlay -->
+      <div id="dof-blur-overlay" hidden class="absolute inset-0 pointer-events-none transition-all duration-300" style="backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); mask-image: radial-gradient(circle at 50% 42%, transparent 24%, black 68%); -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 24%, black 68%);"></div>
+
+      <!-- Optional 3x3 Rule-of-Thirds Grid Overlay -->
+      <div id="grid-overlay" hidden class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
+        <div class="border-r border-b border-dark-on-surface/15"></div>
+        <div class="border-r border-b border-dark-on-surface/15"></div>
+        <div class="border-b border-dark-on-surface/15"></div>
+        <div class="border-r border-b border-dark-on-surface/15"></div>
+        <div class="border-r border-b border-dark-on-surface/15"></div>
+        <div class="border-b border-dark-on-surface/15"></div>
+        <div class="border-r border-dark-on-surface/15"></div>
+        <div class="border-r border-dark-on-surface/15"></div>
+        <div></div>
+      </div>
+
+      <!-- Tactile Shutter Flash Feedback -->
+      <div id="shutter-flash" class="absolute inset-0 bg-dark-on-surface/30 opacity-0 pointer-events-none transition-opacity duration-150"></div>
+
+      <!-- Front-Facing Camera Screen Flash Illumination Overlay -->
+      <div id="front-screen-flash" hidden class="absolute inset-0 z-10 pointer-events-none opacity-0 transition-opacity duration-150 bg-dark-on-surface/85 ring-8 ring-inset ring-dark-on-surface"></div>
+    </div>
+
+    <!-- Top Floating Perimeter Bar (Corner Pill Controls Flanking Centered Wordmark) -->
+    <header class="relative z-20 px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-xs">
+      <!-- Left Pill Cluster: Flash, Night Mode & Quick Settings -->
+      <div class="flex items-center gap-gutter-xs">
+        <!-- Flash Toggle -->
+        <button id="flash-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Cambiar modo de flash" class="tactile-btn flash-neon-auto inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container/85 border border-dark-primary/70 text-dark-primary px-gutter-sm py-gutter-xs backdrop-blur-md hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="flash-icon" class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">flash_auto</span>
+          <span id="flash-label" data-design-text-token="label-sm" class="font-label text-label-sm">Auto</span>
+        </button>
+
+        <!-- Night Mode Toggle -->
+        <button id="night-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar modo nocturno" aria-pressed="false" class="tactile-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="night-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">bedtime</span>
+        </button>
+
+        <!-- Quick Settings Menu Toggle -->
+        <button id="settings-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Abrir ajustes rápidos de cámara" aria-pressed="false" class="tactile-btn inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container/80 border border-dark-outline-variant text-dark-on-surface backdrop-blur-md hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+        </button>
+      </div>
+
+      <!-- Centered Editorial Wordmark -->
+      <div class="brand-wordmark-shell relative flex items-center justify-center rounded-full bg-dark-surface-container-lowest/85 border border-dark-primary/25 px-gutter-md py-gutter-xs backdrop-blur-md overflow-hidden">
+        <span aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-r from-dark-primary/15 via-transparent to-dark-secondary/15 opacity-80"></span>
+        <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="relative z-10 font-headline text-headline-md text-dark-on-surface tracking-tight select-none whitespace-nowrap">Yarolis Cam <span class="italic text-dark-secondary brand-pro-glow">Pro</span></span>
+      </div>
+
+      <!-- Right Pill Cluster: 4K Photo & Video Indicator -->
+      <div class="flex items-center justify-end min-w-0 shrink-0">
+        <button id="resolution-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-label="Cambiar resolución 4K y cuadros por segundo" class="tactile-btn inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-primary px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums backdrop-blur-md hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary min-w-0">
+          <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">4k</span>
+          <span id="resolution-label" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums truncate">HDR</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Middle Viewfinder Reticle & Active Telemetry Strip -->
+    <main id="viewfinder-stage" class="relative z-10 flex-1 flex flex-col items-center justify-between px-page-margin py-gutter-sm pointer-events-auto">
+      <!-- Background Telemetry Nodes (Hidden from Viewfinder to Keep Screen Uncluttered) -->
+      <div class="w-full flex flex-col items-center gap-gutter-xs pointer-events-none">
+        <div class="w-full flex items-center justify-between gap-gutter-xs">
+          <button id="af-status-pill" hidden type="button" aria-label="Mostrar u ocultar panel de enfoque y escena" aria-pressed="false" class="tactile-btn inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/80 border border-dark-outline-variant px-gutter-sm py-gutter-xs backdrop-blur-md">
+            <span id="af-dot" class="w-2 h-2 rounded-full bg-success"></span>
+            <span id="af-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase tabular-nums">AF-C · Ojos</span>
+          </button>
+
+          <button id="front-hd-pill" hidden type="button" aria-label="Alternar cámara frontal con escalado automático a HD, Ultra HD y 4K" aria-pressed="true" class="tactile-btn inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/80 border border-dark-primary/60 px-gutter-sm py-gutter-xs backdrop-blur-md">
+            <span id="front-hd-icon" class="material-symbols-outlined text-[15px] text-dark-primary" aria-hidden="true">camera_front</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-dark-secondary animate-pulse" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[13px] text-dark-primary" aria-hidden="true">trending_up</span>
+            <span id="front-hd-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase tabular-nums">Motor ↑ 4K</span>
+          </button>
+        </div>
+
+        <button id="angle-guide-pill" hidden type="button" aria-label="Abrir iluminación de estudio virtual" aria-pressed="false" class="tactile-btn inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/85 border border-dark-outline-variant px-gutter-md py-gutter-xs backdrop-blur-md">
+          <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">flare</span>
+          <span id="angle-guide-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface tabular-nums">Ángulo óptimo +15° · Aro de Luz</span>
+          <span id="angle-guide-dot" class="w-1.5 h-1.5 rounded-full bg-success"></span>
+        </button>
+
+        <div id="night-banner" hidden class="panel-animate inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-low/90 border border-dark-primary/50 px-gutter-md py-gutter-xs backdrop-blur-md">
+          <span class="material-symbols-outlined text-[14px] text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bedtime</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary uppercase">Claridad Nocturna · 1,5s</span>
+        </div>
+
+        <div id="status-toast" hidden aria-live="polite" class="panel-animate inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/90 border border-dark-primary/60 px-gutter-md py-gutter-xs backdrop-blur-md">
+          <span class="material-symbols-outlined text-[14px] text-dark-primary" aria-hidden="true">photo_camera</span>
+          <span id="status-toast-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Foto capturada</span>
+        </div>
+
+        <!-- Optional Real-Time Exposure Histogram Overlay (Toggled from Quick Settings) -->
+        <div id="histogram-overlay" hidden aria-label="Histograma de exposición en tiempo real" class="panel-animate self-start rounded-lg bg-dark-surface-container-lowest/80 border border-dark-outline-variant/75 px-gutter-sm py-gutter-xs backdrop-blur-md flex flex-col gap-gutter-xs pointer-events-none">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">Hist</span>
+            <span id="histogram-ev-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums">+0.0 EV</span>
+          </div>
+          <canvas id="histogram-canvas" width="112" height="36" class="block rounded-sm"></canvas>
+        </div>
+      </div>
+
+      <!-- Minimalist Eye-AF Focus Corner Brackets, Discreet Virtual Horizon & Floating Quick-Tools Rail -->
+      <div class="relative w-full flex-1 flex items-center justify-center pointer-events-none">
+        <!-- Discreet Virtual Horizon Leveling Line (Split-center to keep subject unobstructed) -->
+        <div id="virtual-horizon" aria-hidden="true" class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-75">
+          <div class="relative flex items-center justify-center w-56">
+            <span class="w-2 h-px bg-dark-on-surface/30"></span>
+            <div id="horizon-level-line" class="flex items-center justify-between w-48 mx-gutter-xs transition-transform duration-150">
+              <span class="w-7 h-px bg-dark-primary/65 rounded-full"></span>
+              <span class="w-28"></span>
+              <span class="w-7 h-px bg-dark-primary/65 rounded-full"></span>
+            </div>
+            <span class="w-2 h-px bg-dark-on-surface/30"></span>
+          </div>
+        </div>
+
+        <div id="af-reticle" class="relative w-36 h-36 flex items-end justify-center pb-gutter-xs pointer-events-none">
+          <span class="absolute top-0 left-0 w-3 h-3 border-t border-l border-dark-primary/80 rounded-tl-sm"></span>
+          <span class="absolute top-0 right-0 w-3 h-3 border-t border-r border-dark-primary/80 rounded-tr-sm"></span>
+          <span class="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-dark-primary/80 rounded-bl-sm"></span>
+          <span class="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-dark-primary/80 rounded-br-sm"></span>
+          <span id="focus-badge" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface bg-dark-surface-container-lowest/90 px-gutter-sm py-gutter-xs rounded-full backdrop-blur-sm tabular-nums">AF-C · 24mm</span>
+        </div>
+
+        <!-- Relocated Quick Tools Rail (Frees up bottom shutter dock) -->
+        <aside aria-label="Herramientas rápidas de cámara" class="pointer-events-auto absolute right-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/80 border border-dark-outline-variant/80 p-gutter-xs backdrop-blur-md">
+          <button id="rapid-capture-btn" type="button" aria-label="Captura rápida instantánea" title="Captura rápida" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/90 border border-dark-secondary/80 text-dark-secondary hover:bg-dark-secondary hover:text-dark-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          </button>
+
+          <button id="beauty-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostrar u ocultar controles de belleza" aria-pressed="false" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          </button>
+
+          <button id="studio-light-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostrar u ocultar luz de estudio virtual" aria-pressed="false" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flare</span>
+          </button>
+
+          <button id="golden-hour-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Preajuste Golden Hour para retratos cálidos" aria-pressed="false" title="Golden Hour" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high hover:border-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">wb_twilight</span>
+          </button>
+
+          <button id="dof-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ajustar profundidad de campo y desenfoque de retrato" aria-pressed="false" title="Profundidad de campo" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lens_blur</span>
+          </button>
+
+          <button id="filter-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostrar u ocultar vistas previas de filtros" aria-pressed="false" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">filter_vintage</span>
+          </button>
+
+          <button id="emoji-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostrar u ocultar stickers de emoji" aria-pressed="false" class="tactile-btn inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mood</span>
+          </button>
+        </aside>
+      </div>
+
+      <!-- Live Inserted Emoji Stickers Stage (Clean Zero-State) -->
+      <div id="emoji-stage" aria-live="polite" class="absolute bottom-2 left-4 flex items-center justify-start gap-gutter-xs pointer-events-auto"></div>
+    </main>
+
+    <!-- Bottom Double-Bezel Control Deck -->
+    <footer class="relative z-20 px-page-margin pb-gutter-lg pt-gutter-xs flex flex-col gap-gutter-sm">
+
+      <!-- Quick Settings Sub-Panel (Minimizable) -->
+      <section id="settings-panel" hidden aria-label="Quick camera settings" class="panel-animate rounded-xl bg-dark-surface-container-low/95 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/85 border border-dark-outline-variant/60 px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase">Ajustes rápidos</span>
+            </div>
+            <button type="button" data-minimize-panel="settings-panel" data-toggle-btn="settings-toggle-btn" aria-label="Minimizar ajustes rápidos" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs">
+            <button id="grid-toggle-btn" type="button" aria-pressed="false" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-surface-container-high px-gutter-sm py-gutter-xs border border-transparent text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Cuadrícula 3×3</span>
+              <span class="setting-state font-label text-label-sm text-dark-outline">No</span>
+            </button>
+            <button id="hevc-toggle-btn" type="button" aria-pressed="true" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-primary/15 px-gutter-sm py-gutter-xs border border-dark-primary/50 text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">4K HEVC</span>
+              <span class="setting-state font-label text-label-sm text-dark-primary">Sí</span>
+            </button>
+            <button id="hr-motor-toggle-btn" type="button" aria-pressed="true" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-primary/15 px-gutter-sm py-gutter-xs border border-dark-primary/50 text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Motor HR</span>
+              <span class="setting-state font-label text-label-sm text-dark-primary">Sí</span>
+            </button>
+            <button id="mirror-toggle-btn" type="button" aria-pressed="true" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-primary/15 px-gutter-sm py-gutter-xs border border-dark-primary/50 text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Selfie espejo</span>
+              <span class="setting-state font-label text-label-sm text-dark-primary">Sí</span>
+            </button>
+            <button id="sys-sync-toggle-btn" type="button" aria-pressed="true" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-primary/15 px-gutter-sm py-gutter-xs border border-dark-primary/50 text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Sinc. Sistema</span>
+              <span class="setting-state font-label text-label-sm text-dark-primary">Sí</span>
+            </button>
+            <button id="smart-erase-toggle-btn" type="button" aria-pressed="true" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-primary/15 px-gutter-sm py-gutter-xs border border-dark-primary/50 text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Borrado IA</span>
+              <span class="setting-state font-label text-label-sm text-dark-primary">Sí</span>
+            </button>
+            <button id="histogram-toggle-btn" type="button" aria-pressed="false" class="tactile-btn setting-chip-btn flex items-center justify-between rounded-md bg-dark-surface-container-high px-gutter-sm py-gutter-xs border border-transparent text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Histograma</span>
+              <span class="setting-state font-label text-label-sm text-dark-outline">No</span>
+            </button>
+          </div>
+
+          <!-- Comprehensive Photo & Video Resolution Selectors (Ultra HD -> Storage Saving) -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant/50">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[44px]">Foto</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Resolución de foto">
+                <button type="button" data-photo-res="4K UHD" data-res-badge="4K HDR" aria-pressed="true" class="tactile-btn photo-res-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums">4K UHD</button>
+                <button type="button" data-photo-res="HD 24MP" data-res-badge="HD 24MP" class="tactile-btn photo-res-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">HD 24MP</button>
+                <button type="button" data-photo-res="12MP Eco" data-res-badge="12MP Eco" class="tactile-btn photo-res-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">12MP Eco</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[44px]">Video</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Resolución de video">
+                <button type="button" data-video-res="4K 60fps" data-res-badge="60 FPS" aria-pressed="true" class="tactile-btn video-res-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums">4K 60</button>
+                <button type="button" data-video-res="1080p HD" data-res-badge="1080p" class="tactile-btn video-res-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">1080p HD</button>
+                <button type="button" data-video-res="720p Eco" data-res-badge="720p Eco" class="tactile-btn video-res-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">720p Eco</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Focus Modes & Scene Modes Sub-Panel (Minimizable) -->
+      <section id="focus-scene-panel" hidden aria-label="Modos de enfoque y escena" class="panel-animate rounded-xl bg-dark-surface-container-low/85 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/75 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">center_focus_strong</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase">Enfoque y escena</span>
+            </div>
+            <button type="button" data-minimize-panel="focus-scene-panel" data-toggle-btn="af-status-pill" aria-label="Minimizar panel de enfoque y escena" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+
+          <!-- Selectable Focus Modes -->
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[48px]">Enfoque</span>
+            <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Modos de enfoque">
+              <button type="button" data-focus-mode="AF-C · Ojos" data-focus-short="AF-C" aria-pressed="true" class="tactile-btn focus-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary">
+                <span data-design-text-token="label-sm">Ojos AF</span>
+              </button>
+              <button type="button" data-focus-mode="AF-S · Auto" data-focus-short="AF-S" class="tactile-btn focus-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Auto</span>
+              </button>
+              <button type="button" data-focus-mode="AF · Macro" data-focus-short="Macro" class="tactile-btn focus-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Macro</span>
+              </button>
+              <button type="button" data-focus-mode="MF · 0,45m" data-focus-short="MF" class="tactile-btn focus-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Manual</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selectable Scene Modes -->
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[48px]">Escena</span>
+            <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Modos de escena">
+              <button type="button" data-scene-mode="Retrato" aria-pressed="true" class="tactile-btn scene-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary">
+                <span data-design-text-token="label-sm">Retrato</span>
+              </button>
+              <button type="button" data-scene-mode="Noche Glam" aria-pressed="false" class="tactile-btn scene-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Noche</span>
+              </button>
+              <button type="button" data-scene-mode="Hora Dorada" aria-pressed="false" class="tactile-btn scene-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Dorado</span>
+              </button>
+              <button type="button" data-scene-mode="Estudio" aria-pressed="false" class="tactile-btn scene-mode-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Estudio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Thumbnail Previews Tray (Minimizable) -->
+      <section id="filter-panel" hidden aria-label="Vistas previas de filtros" class="panel-animate rounded-xl bg-dark-surface-container-low/85 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/75 border border-dark-outline-variant/60 px-gutter-sm py-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">filter_vintage</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase">Filtros</span>
+              <span id="active-filter-name" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">· Rosé Seda</span>
+            </div>
+            <button type="button" data-minimize-panel="filter-panel" data-toggle-btn="filter-toggle-btn" aria-label="Minimizar filtros" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar" role="group" aria-label="Opciones de filtros">
+            <button type="button" data-filter-name="Original" data-filter-css="none" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-transparent bg-dark-surface-container-high/60 hover:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Original" class="w-10 h-10 rounded-sm object-cover" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Natural</span>
+            </button>
+
+            <button type="button" data-filter-name="Rosé Seda" data-filter-css="sepia(0.18) saturate(1.22) brightness(1.04) hue-rotate(-12deg)" aria-pressed="true" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-dark-primary bg-dark-primary/20">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Rosé Seda" class="w-10 h-10 rounded-sm object-cover" style="filter: sepia(0.18) saturate(1.22) brightness(1.04) hue-rotate(-12deg);" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Rosé</span>
+            </button>
+
+            <button type="button" data-filter-name="Champán" data-filter-css="sepia(0.28) contrast(1.06) brightness(1.05)" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-transparent bg-dark-surface-container-high/60 hover:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Champán" class="w-10 h-10 rounded-sm object-cover" style="filter: sepia(0.28) contrast(1.06) brightness(1.05);" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Oro</span>
+            </button>
+
+            <button type="button" data-filter-name="Noir" data-filter-css="grayscale(1) contrast(1.18) brightness(0.96)" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-transparent bg-dark-surface-container-high/60 hover:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Noir" class="w-10 h-10 rounded-sm object-cover" style="filter: grayscale(1) contrast(1.18) brightness(0.96);" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Noir</span>
+            </button>
+
+            <button type="button" data-filter-name="Terciopelo" data-filter-css="contrast(1.15) saturate(1.25) brightness(0.95)" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-transparent bg-dark-surface-container-high/60 hover:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Terciopelo" class="w-10 h-10 rounded-sm object-cover" style="filter: contrast(1.15) saturate(1.25) brightness(0.95);" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Velo</span>
+            </button>
+
+            <button type="button" data-filter-name="Ensueño" data-filter-css="brightness(1.08) contrast(0.92) saturate(1.12)" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-transparent bg-dark-surface-container-high/60 hover:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Ensueño" class="w-10 h-10 rounded-sm object-cover" style="filter: brightness(1.08) contrast(0.92) saturate(1.12);" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Sueño</span>
+            </button>
+
+            <button type="button" data-filter-name="Paisaje" data-filter-css="saturate(1.48) contrast(1.08) brightness(1.03) hue-rotate(6deg)" class="tactile-btn filter-thumb-btn shrink-0 w-[52px] flex flex-col items-center gap-gutter-xs rounded-md p-gutter-xs border border-transparent bg-dark-surface-container-high/60 hover:border-dark-outline">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Vista previa filtro Paisaje" class="w-10 h-10 rounded-sm object-cover" style="filter: saturate(1.48) contrast(1.08) brightness(1.03) hue-rotate(6deg);" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Paisaje</span>
+            </button>
+          </div>
+
+          <!-- Quick-Access Artistic Styles (Watercolor, Oil, Sketch, Neon Pop) -->
+          <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant/50">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant shrink-0">Estilo Arte</span>
+            <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Estilos artísticos">
+              <button type="button" data-art-style="Ninguno" data-art-css aria-pressed="true" class="tactile-btn art-style-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary">Ninguno</button>
+              <button type="button" data-art-style="Acuarela" data-art-css="contrast(0.9) saturate(1.45) brightness(1.07) blur(0.4px)" class="tactile-btn art-style-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Acuarela</button>
+              <button type="button" data-art-style="Óleo" data-art-css="contrast(1.26) saturate(1.38) sepia(0.12)" class="tactile-btn art-style-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Óleo</button>
+              <button type="button" data-art-style="Boceto" data-art-css="grayscale(1) contrast(1.85) brightness(1.12)" class="tactile-btn art-style-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Boceto</button>
+              <button type="button" data-art-style="Neón Pop" data-art-css="saturate(1.65) contrast(1.22) hue-rotate(-18deg)" class="tactile-btn art-style-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Neón Pop</button>
+            </div>
+          </div>
+
+          <!-- Landscape Scene Detection Modes (Vegetation Greens, Mountain Earthy Tones, Beach Blues) -->
+          <div class="flex items-center justify-between gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant/50">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant shrink-0">Paisaje IA</span>
+            <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Detección de escenas de paisaje">
+              <button type="button" data-landscape-scene="Auto" data-landscape-css aria-pressed="true" class="tactile-btn landscape-scene-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary">Auto</button>
+              <button type="button" data-landscape-scene="Vegetación" data-landscape-css="saturate(1.34) hue-rotate(8deg) contrast(1.05)" class="tactile-btn landscape-scene-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Vegetación</button>
+              <button type="button" data-landscape-scene="Montaña" data-landscape-css="sepia(0.18) contrast(1.14) saturate(1.24)" class="tactile-btn landscape-scene-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Montaña</button>
+              <button type="button" data-landscape-scene="Playa" data-landscape-css="saturate(1.38) brightness(1.04) hue-rotate(-8deg)" class="tactile-btn landscape-scene-btn shrink-0 rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Playa</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emoji Sticker Insertion Bar (Minimizable) -->
+      <section id="emoji-panel" hidden aria-label="Insertar stickers de emoji" class="panel-animate flex items-center justify-between gap-gutter-xs rounded-full bg-dark-surface-container-low/85 border border-dark-outline-variant px-gutter-md py-gutter-xs backdrop-blur-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">Emoji</span>
+        <div class="flex items-center gap-gutter-xs" role="group" aria-label="Opciones de emojis">
+          <button type="button" data-emoji="✨" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji destellos">✨</button>
+          <button type="button" data-emoji="💋" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji beso">💋</button>
+          <button type="button" data-emoji="🥂" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji brindis">🥂</button>
+          <button type="button" data-emoji="🌸" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji flor">🌸</button>
+          <button type="button" data-emoji="🦋" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji mariposa">🦋</button>
+          <button type="button" data-emoji="💎" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji diamante">💎</button>
+          <button type="button" data-emoji="🌙" class="tactile-btn emoji-insert-btn emoji-glyph w-7 h-7 rounded-full flex items-center justify-center bg-dark-surface-container-high/80 hover:bg-dark-primary/30" aria-label="Insertar emoji luna">🌙</button>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="emoji-clear-btn" type="button" class="tactile-btn font-label text-label-sm text-dark-primary hover:underline" aria-label="Limpiar emojis insertados">
+            <span data-design-text-token="label-sm">Limpiar</span>
+          </button>
+          <button type="button" data-minimize-panel="emoji-panel" data-toggle-btn="emoji-toggle-btn" aria-label="Minimizar barra de emojis" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Intelligent Virtual Studio Lighting Sub-Panel (Minimizable) -->
+      <section id="studio-light-panel" hidden aria-label="Iluminación de estudio virtual" class="panel-animate rounded-xl bg-dark-surface-container-low/85 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/75 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">flare</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase">Luz Estudio IA</span>
+              <span id="studio-angle-status" data-design-text-token="label-sm" class="font-label text-label-sm text-success">· Óptimo</span>
+            </div>
+            <button type="button" data-minimize-panel="studio-light-panel" data-toggle-btn="studio-light-toggle-btn" aria-label="Minimizar luz de estudio" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+
+          <!-- Real-Time Studio Lighting Presets -->
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[44px]">Efecto</span>
+            <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Efectos de iluminación">
+              <button type="button" data-light-mode="Natural" class="tactile-btn studio-light-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Natural</span>
+              </button>
+              <button type="button" data-light-mode="Aro de Luz" aria-pressed="true" class="tactile-btn studio-light-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary">
+                <span data-design-text-token="label-sm">Aro Luz</span>
+              </button>
+              <button type="button" data-light-mode="Contorno" class="tactile-btn studio-light-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Contorno</span>
+              </button>
+              <button type="button" data-light-mode="Halo" class="tactile-btn studio-light-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">
+                <span data-design-text-token="label-sm">Halo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Optimal Angle Guidance Selector -->
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[44px]">Ángulo</span>
+            <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Guía de ángulo óptimo">
+              <button type="button" data-light-angle="izq" data-angle-label="-15° Izq." class="tactile-btn studio-angle-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-sm">-15° Izq</span>
+              </button>
+              <button type="button" data-light-angle="centro" data-angle-label="+15° Óptimo" aria-pressed="true" class="tactile-btn studio-angle-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums">
+                <span data-design-text-token="label-sm">+15° Óptimo</span>
+              </button>
+              <button type="button" data-light-angle="der" data-angle-label="+25° Der." class="tactile-btn studio-angle-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-sm">+25° Der</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-gutter-md w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Potencia</span>
+            <input id="studio-light-slider" type="range" min="0" max="100" value="75" step="1" aria-label="Intensidad de luz de estudio" class="lumiere-range w-full cursor-pointer">
+            <span id="studio-light-value-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums min-w-[36px] text-right">75%</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Integrated Beauty Mode Tray (Minimizable) -->
+      <section id="beauty-panel" hidden aria-label="Controles de modo belleza" class="panel-animate rounded-xl bg-dark-surface-container-low/85 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/70 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Selfie IA</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Preajustes de belleza">
+              <button type="button" data-beauty-preset="Natural" data-beauty-value="35" data-smooth-value="30" class="tactile-btn beauty-preset-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant border border-transparent">
+                <span data-design-text-token="label-sm">Natural</span>
+              </button>
+              <button type="button" data-beauty-preset="Seda" data-beauty-value="65" data-smooth-value="60" aria-pressed="true" class="tactile-btn beauty-preset-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary border border-dark-primary">
+                <span data-design-text-token="label-sm">Seda</span>
+              </button>
+              <button type="button" data-beauty-preset="Dorado" data-beauty-value="80" data-smooth-value="75" class="tactile-btn beauty-preset-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant border border-transparent">
+                <span data-design-text-token="label-sm">Dorado</span>
+              </button>
+              <button type="button" data-minimize-panel="beauty-panel" data-toggle-btn="beauty-toggle-btn" aria-label="Minimizar controles de belleza" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+              </button>
+            </div>
+          </div>
+
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex items-center gap-gutter-md w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[68px]">Suavizado</span>
+            <input id="skin-smooth-slider" type="range" min="0" max="100" value="60" step="1" aria-label="Nivel de suavizado de piel" class="lumiere-range w-full cursor-pointer">
+            <span id="skin-smooth-val" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums min-w-[36px] text-right">60%</span>
+          </label>
+
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex items-center gap-gutter-md w-full">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[68px]">Luz Selfie</span>
+            <input id="beauty-slider" type="range" min="0" max="100" value="65" step="1" aria-label="Ajuste de iluminación selfie" class="lumiere-range w-full cursor-pointer">
+            <span id="beauty-value-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums min-w-[36px] text-right">65%</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Contextual Mode Options Sub-Panel (Portrait Full Options / Pro Aperture / Specialized Modes) -->
+      <section id="mode-options-panel" hidden aria-label="Opciones del modo activo" class="panel-animate rounded-xl bg-dark-surface-container-low/85 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/75 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span id="mode-options-icon" class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">portrait</span>
+              <span id="mode-options-title" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase">Opciones Retrato</span>
+              <span id="mode-options-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums">· f/1.8</span>
+            </div>
+            <button type="button" data-minimize-panel="mode-options-panel" data-toggle-btn="dof-toggle-btn" aria-label="Minimizar opciones del modo" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+
+          <!-- Portrait Full Options (Depth of Field: Background / Foreground Blur + Aperture + Intensity) -->
+          <div id="portrait-options-group" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[52px]">Plano</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Plano de desenfoque de retrato">
+                <button type="button" data-dof-target="Fondo" aria-pressed="true" class="tactile-btn portrait-target-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary">Fondo</button>
+                <button type="button" data-dof-target="Primer Plano" aria-pressed="false" class="tactile-btn portrait-target-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant">Primer Plano</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[52px]">Bokeh</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end" role="group" aria-label="Apertura bokeh de retrato">
+                <button type="button" data-portrait-f="f/1.4" class="tactile-btn portrait-f-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">f/1.4</button>
+                <button type="button" data-portrait-f="f/1.8" aria-pressed="true" class="tactile-btn portrait-f-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums">f/1.8</button>
+                <button type="button" data-portrait-f="f/2.8" class="tactile-btn portrait-f-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">f/2.8</button>
+                <button type="button" data-portrait-f="f/4.0" class="tactile-btn portrait-f-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums">f/4.0</button>
+              </div>
+            </div>
+            <label class="flex items-center gap-gutter-md w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Desenfoque</span>
+              <input id="portrait-blur-slider" type="range" min="0" max="100" value="72" step="1" aria-label="Nivel de desenfoque de profundidad de campo" class="lumiere-range w-full cursor-pointer">
+              <span id="portrait-blur-val" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tabular-nums min-w-[36px] text-right">72%</span>
+            </label>
+          </div>
+
+          <!-- Professional Mode Options (Aperture, ISO, Shutter Speed, White Balance, Effects) -->
+          <div id="pro-options-group" hidden class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[64px]">Apertura</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Control de apertura profesional">
+                <button type="button" data-pro-aperture="f/1.4" class="tactile-btn pro-aperture-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">f/1.4</button>
+                <button type="button" data-pro-aperture="f/2.0" aria-pressed="true" class="tactile-btn pro-aperture-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums shrink-0">f/2.0</button>
+                <button type="button" data-pro-aperture="f/2.8" class="tactile-btn pro-aperture-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">f/2.8</button>
+                <button type="button" data-pro-aperture="f/5.6" class="tactile-btn pro-aperture-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">f/5.6</button>
+                <button type="button" data-pro-aperture="f/8.0" class="tactile-btn pro-aperture-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">f/8.0</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[64px]">ISO</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Ajuste ISO profesional">
+                <button type="button" data-pro-iso="100" aria-pressed="true" class="tactile-btn pro-iso-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums shrink-0">100</button>
+                <button type="button" data-pro-iso="200" class="tactile-btn pro-iso-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">200</button>
+                <button type="button" data-pro-iso="400" class="tactile-btn pro-iso-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">400</button>
+                <button type="button" data-pro-iso="800" class="tactile-btn pro-iso-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">800</button>
+                <button type="button" data-pro-iso="1600" class="tactile-btn pro-iso-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">1600</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[64px]">Obturador</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Velocidad de obturación">
+                <button type="button" data-pro-shutter="1/1000s" class="tactile-btn pro-shutter-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">1/1000</button>
+                <button type="button" data-pro-shutter="1/250s" aria-pressed="true" class="tactile-btn pro-shutter-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums shrink-0">1/250</button>
+                <button type="button" data-pro-shutter="1/60s" class="tactile-btn pro-shutter-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">1/60</button>
+                <button type="button" data-pro-shutter="1/15s" class="tactile-btn pro-shutter-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">1/15</button>
+                <button type="button" data-pro-shutter="1s" class="tactile-btn pro-shutter-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums shrink-0">1s</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[64px]">Blancos</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Balance de blancos">
+                <button type="button" data-pro-wb="Auto" data-wb-css aria-pressed="true" class="tactile-btn pro-wb-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary shrink-0">Auto</button>
+                <button type="button" data-pro-wb="Luz Día" data-wb-css="brightness(1.03) saturate(1.06)" class="tactile-btn pro-wb-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Día</button>
+                <button type="button" data-pro-wb="Nublado" data-wb-css="sepia(0.12) saturate(1.08)" class="tactile-btn pro-wb-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Nublado</button>
+                <button type="button" data-pro-wb="Tungsteno" data-wb-css="hue-rotate(-14deg) saturate(1.1)" class="tactile-btn pro-wb-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Cálido</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant min-w-[64px]">Efectos</span>
+              <div class="flex items-center gap-gutter-xs flex-1 justify-end overflow-x-auto no-scrollbar" role="group" aria-label="Efectos profesionales">
+                <button type="button" data-pro-fx="Estándar" data-fx-css aria-pressed="true" class="tactile-btn pro-fx-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary shrink-0">Estándar</button>
+                <button type="button" data-pro-fx="Vívido" data-fx-css="saturate(1.32) contrast(1.08)" class="tactile-btn pro-fx-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Vívido</button>
+                <button type="button" data-pro-fx="Cine" data-fx-css="contrast(1.16) sepia(0.14)" class="tactile-btn pro-fx-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Cine</button>
+                <button type="button" data-pro-fx="Mono" data-fx-css="grayscale(1) contrast(1.15)" class="tactile-btn pro-fx-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">Mono</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specialized Mode Sub-Options (Slow-Mo, Panorama, Time-lapse, Multivideo, Macro, Hi-Res, Story, Doc Scan) -->
+          <div id="special-options-group" hidden class="flex items-center justify-between gap-gutter-xs">
+            <span id="special-options-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Ajuste</span>
+            <div id="special-options-chips" class="flex items-center gap-gutter-xs flex-1 justify-end flex-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dedicated 'Más' Menu for Extended Camera Modes (Minimizable) -->
+      <section id="modes-drawer-panel" hidden aria-label="Menú Más modos de cámara" class="panel-animate rounded-xl bg-dark-surface-container-low/95 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+        <div class="rounded-lg bg-dark-surface-container/85 border border-dark-outline-variant/60 px-gutter-sm py-gutter-sm flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">apps</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface uppercase">Más modos</span>
+            </div>
+            <button type="button" data-minimize-panel="modes-drawer-panel" data-toggle-btn="modes-more-btn" aria-label="Minimizar menú Más" class="tactile-btn panel-minimize-btn inline-flex items-center justify-center w-6 h-6 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Suite completa de modos de cámara">
+            <button type="button" data-mode="RETRATO" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">portrait</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Retrato</span>
+            </button>
+            <button type="button" data-mode="MULTIVIDEO" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">view_quilt</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Multivideo</span>
+            </button>
+            <button type="button" data-mode="CÁMARA LENTA" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">slow_motion_video</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Cám. Lenta</span>
+            </button>
+            <button type="button" data-mode="PANORÁMICA" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">panorama</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Panorámica</span>
+            </button>
+            <button type="button" data-mode="TIME-LAPSE" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">timelapse</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Time-lapse</span>
+            </button>
+            <button type="button" data-mode="STICKERS" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">sentiment_satisfied</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Stickers</span>
+            </button>
+            <button type="button" data-mode="SUPER MACRO" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">macro_off</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Super Macro</span>
+            </button>
+            <button type="button" data-mode="ALTA RESOLUCIÓN" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">high_quality</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Alta Res</span>
+            </button>
+            <button type="button" data-mode="HISTORIA" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">amp_stories</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Historia</span>
+            </button>
+            <button type="button" data-mode="ESCÁNER DOCS" class="tactile-btn drawer-mode-btn flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 p-gutter-xs border border-transparent text-dark-on-surface-variant hover:border-dark-outline">
+              <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">document_scanner</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm truncate w-full text-center">Escáner Docs</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimized Zoom Control (Shows numerical values dynamically only when zooming) -->
+      <section aria-label="Controles de zoom de alta resolución" class="flex flex-col items-center gap-gutter-xs">
+        <button id="zoom-mini-btn" type="button" aria-label="Abrir control dinámico de zoom" aria-expanded="false" class="tactile-btn inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/65 border border-dark-outline-variant/70 px-gutter-sm py-gutter-xs text-dark-on-surface-variant backdrop-blur-md hover:border-dark-primary hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[15px] text-dark-primary" aria-hidden="true">zoom_in</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+        </button>
+
+        <div id="zoom-controls-group" hidden class="panel-animate flex flex-col items-center gap-gutter-xs">
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container/85 border border-dark-outline-variant p-gutter-xs backdrop-blur-md">
+            <button type="button" data-zoom="0.8" data-focal="20mm" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tactile-btn zoom-chip-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span data-design-text-token="label-sm">0.8×</span>
+            </button>
+            <button type="button" data-zoom="1.0" data-focal="24mm" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="tactile-btn zoom-chip-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums bg-dark-primary text-dark-on-primary">
+              <span data-design-text-token="label-sm">1×</span>
+            </button>
+            <button type="button" data-zoom="1.5" data-focal="35mm" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tactile-btn zoom-chip-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span data-design-text-token="label-sm">1.5×</span>
+            </button>
+            <button type="button" data-zoom="2.0" data-focal="50mm" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="tactile-btn zoom-chip-btn inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-xs font-label text-label-sm tabular-nums text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span data-design-text-token="label-sm">2×</span>
+            </button>
+          </div>
+          <span id="zoom-clarity-readout" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface bg-dark-surface-container-lowest/75 px-gutter-sm py-gutter-xs rounded-full backdrop-blur-sm tabular-nums">1× · 24mm · Escala Auto ↑ 4K</span>
+        </div>
+      </section>
+
+      <!-- Draggable Floating Shooting Mode Bar (Snaps horizontally or vertically) -->
+      <div id="mode-bar-home-slot" class="w-full">
+        <nav id="floating-mode-bar" aria-label="Modos de cámara" class="flex items-center justify-between gap-gutter-xs rounded-full bg-dark-surface-container-lowest/40 border border-dark-outline-variant/50 px-gutter-sm py-gutter-xs backdrop-blur-md select-none touch-none cursor-grab active:cursor-grabbing">
+          <span id="mode-bar-drag-handle" title="Arrastra para mover o cambiar orientación" aria-hidden="true" class="material-symbols-outlined text-[15px] text-dark-on-surface-variant/80 shrink-0">drag_indicator</span>
+          <div id="floating-mode-list" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+            <button type="button" data-mode="SELFIE" aria-current="true" class="tactile-btn mode-tab-btn mode-active-neon shrink-0 rounded-full bg-dark-primary/15 border border-dark-primary/60 px-gutter-sm py-gutter-xs font-label text-label-lg text-dark-primary uppercase">
+              <span data-design-text-token="label-lg">Selfie</span>
+            </button>
+            <button type="button" data-mode="FOTO 4K" class="tactile-btn mode-tab-btn shrink-0 rounded-full border border-transparent px-gutter-xs py-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface uppercase">
+              <span data-design-text-token="label-sm">Foto 4K</span>
+            </button>
+            <button type="button" data-mode="VIDEO 4K" class="tactile-btn mode-tab-btn shrink-0 rounded-full border border-transparent px-gutter-xs py-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface uppercase">
+              <span data-design-text-token="label-sm">Video 4K</span>
+            </button>
+            <button type="button" data-mode="PROFESIONAL" class="tactile-btn mode-tab-btn shrink-0 rounded-full border border-transparent px-gutter-xs py-gutter-xs font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface uppercase">
+              <span data-design-text-token="label-sm">Profesional</span>
+            </button>
+            <span id="active-extra-mode-pill" hidden data-design-text-token="label-sm" class="mode-active-neon shrink-0 rounded-full bg-dark-primary/15 border border-dark-primary/60 px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-primary uppercase"></span>
+          </div>
+          <button id="modes-more-btn" type="button" aria-label="Abrir menú Más modos de cámara" aria-pressed="false" class="tactile-btn shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/55 border border-dark-secondary/60 text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm backdrop-blur-sm hover:border-dark-secondary">
+            <span class="material-symbols-outlined text-[14px] text-dark-secondary" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-sm">Más</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Clean, Spacious Primary Shutter Dock (Enlarged Lateral Icons & Prominent Pro Shutter) -->
+      <div class="flex items-center justify-between px-gutter-md pt-gutter-xs">
+        <!-- Left: Gallery Thumbnail Preview (Enlarged 56px touch target) -->
+        <button id="recent-capture-btn" type="button" aria-label="Ver vista previa de foto capturada" class="tactile-btn relative inline-flex items-center justify-center w-14 h-14 rounded-full overflow-hidden border border-dark-primary/50 bg-dark-surface-container/90 p-gutter-xs backdrop-blur-md hover:scale-105 hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="recent-capture-placeholder" class="material-symbols-outlined text-[24px] text-dark-primary" aria-hidden="true">photo_library</span>
+          <img id="recent-capture-img" hidden src alt="Miniatura de captura reciente" class="w-full h-full object-cover rounded-full transition-transform duration-150">
+          <span id="capture-pending-dot" hidden class="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-dark-secondary border border-dark-surface-container-lowest"></span>
+        </button>
+
+        <!-- Center: Significantly Larger, Prominent Pro Dual-Neon Shutter -->
+        <button id="shutter-btn" type="button" aria-label="Capturar foto con escalado 4K" class="tactile-btn pro-shutter-glow relative w-20 h-20 rounded-full border-2 border-dark-primary bg-dark-surface-container-low/80 p-gutter-xs flex items-center justify-center backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="shutter-inner" class="w-full h-full rounded-full bg-dark-on-surface border-2 border-dark-secondary/80 transition-all duration-state-change ease-state-change"></span>
+        </button>
+
+        <!-- Right: Front / Rear Camera Switch (Enlarged 56px touch target) -->
+        <button id="flip-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Cambiar entre cámara frontal y trasera" class="tactile-btn inline-flex items-center justify-center w-14 h-14 rounded-full bg-dark-surface-container/90 border border-dark-secondary/50 text-dark-on-surface backdrop-blur-md hover:bg-dark-surface-container-high hover:border-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-secondary">
+          <span class="material-symbols-outlined text-[24px] text-dark-secondary" aria-hidden="true">flip_camera_ios</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Capture Preview & Save/Delete Review Modal -->
+    <div id="capture-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="panel-animate absolute inset-0 z-30 bg-dark-surface-container-lowest/90 backdrop-blur-md flex flex-col justify-between p-page-margin">
+      <div class="flex items-center justify-between pt-gutter-sm">
+        <div class="flex flex-col">
+          <span id="preview-modal-title" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Vista previa de captura</span>
+          <span id="preview-meta-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Frontal HD · 4K HDR · Rosé Seda</span>
+        </div>
+        <button id="close-preview-btn" type="button" aria-label="Cerrar vista previa" class="tactile-btn inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="relative flex-1 my-gutter-sm rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container">
+        <img id="preview-modal-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug" alt="Foto capturada para revisar" class="w-full h-full object-cover transition-all duration-300" data-stitch-original-src="36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+        <!-- Native AI Smart Erasure Indicator Pill -->
+        <div id="ai-erase-status-pill" hidden class="panel-animate absolute top-3 left-3 inline-flex items-center gap-gutter-xs rounded-full bg-dark-surface-container-lowest/90 border border-dark-primary/60 px-gutter-sm py-gutter-xs backdrop-blur-md">
+          <span class="material-symbols-outlined text-[14px] text-dark-primary" aria-hidden="true">auto_fix_high</span>
+          <span id="ai-erase-status-text" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">IA Nativa · Objeto eliminado</span>
+        </div>
+      </div>
+
+      <!-- Native System AI Smart Erasure Bar -->
+      <section id="ai-erase-bar" aria-label="Borrado inteligente con IA nativa" class="mb-gutter-sm rounded-xl bg-dark-surface-container/90 border border-dark-outline-variant px-gutter-md py-gutter-xs flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">auto_fix_high</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Borrado IA del sistema</span>
+          </div>
+          <span id="sys-sync-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-success">NPU Sinc.</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs overflow-x-auto no-scrollbar" role="group" aria-label="Objetos detectados para borrar">
+            <button type="button" data-erase-target="Reflejo" class="tactile-btn ai-erase-target-btn rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary shrink-0">Quitar reflejo</button>
+            <button type="button" data-erase-target="Fondo" class="tactile-btn ai-erase-target-btn rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary shrink-0">Limpiar fondo</button>
+            <button type="button" data-erase-target="Objeto" class="tactile-btn ai-erase-target-btn rounded-full bg-dark-surface-container-high border border-dark-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-dark-on-surface hover:border-dark-primary shrink-0">Borrar objeto</button>
+          </div>
+          <button id="ai-erase-undo-btn" hidden type="button" class="tactile-btn shrink-0 font-label text-label-sm text-dark-primary hover:underline">Deshacer</button>
+        </div>
+      </section>
+
+      <div class="flex items-center gap-gutter-sm pb-gutter-sm">
+        <button id="delete-capture-btn" type="button" class="tactile-btn flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-surface-container border border-danger/60 text-danger px-gutter-md py-gutter-md font-label text-label-lg hover:bg-danger/10">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-lg">Eliminar</span>
+        </button>
+        <button id="save-capture-btn" type="button" class="tactile-btn flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-md font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">Guardar en galería</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="36113149cb4bb916===../../images/viewfinder_portrait.jpg|||36113149cb4bb916===../../images/viewfinder_portrait.jpg">
+    (function () {
+      const viewfinderFeed = document.getElementById('viewfinder-feed');
+      const shutterFlash = document.getElementById('shutter-flash');
+      const afReticle = document.getElementById('af-reticle');
+      const focusBadge = document.getElementById('focus-badge');
+      const statusToast = document.getElementById('status-toast');
+      const statusToastText = document.getElementById('status-toast-text');
+
+      let currentFocal = '24mm';
+      let currentZoomScale = 1.03;
+      let currentFocusShort = 'AF-C';
+      let currentFilterCss = 'sepia(0.18) saturate(1.22) brightness(1.04) hue-rotate(-12deg)';
+      let currentFilterName = 'Rosé Seda';
+      let currentArtStyleCss = '';
+      let currentArtStyleName = 'Ninguno';
+      let currentLandscapeCss = '';
+      let currentSelfieToneCss = '';
+      let currentGoldenHourCss = '';
+      let isGoldenHourOn = false;
+      let currentSceneTone = '';
+      let currentProWbCss = '';
+      let currentProFxCss = '';
+      let isDofActive = false;
+      let dofTarget = 'Fondo';
+      let activeMode = 'SELFIE';
+      let isFrontCamera = true;
+      let isHrMotorOn = true;
+      let isMirrorSelfie = true;
+      let isSysSyncOn = true;
+      let isSmartEraseOn = true;
+      let pendingCapture = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        statusToastText.textContent = msg;
+        statusToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          statusToast.hidden = true;
+        }, 2200);
+      }
+
+      function applyFeedTransform() {
+        const mirrorX = (isFrontCamera && isMirrorSelfie) ? -1 : 1;
+        viewfinderFeed.style.transform = `scaleX(${mirrorX}) scale(${currentZoomScale})`;
+      }
+
+      function applyFeedFilter() {
+        const base = currentFilterCss === 'none' ? '' : currentFilterCss;
+        const combined = [base, currentArtStyleCss, currentLandscapeCss, currentSelfieToneCss, currentGoldenHourCss, currentSceneTone, currentProWbCss, currentProFxCss].filter(Boolean).join(' ');
+        viewfinderFeed.style.filter = combined;
+      }
+
+      const goldenHourBtn = document.getElementById('golden-hour-btn');
+      if (goldenHourBtn) {
+        goldenHourBtn.addEventListener('click', () => {
+          isGoldenHourOn = !isGoldenHourOn;
+          goldenHourBtn.setAttribute('aria-pressed', String(isGoldenHourOn));
+          goldenHourBtn.classList.toggle('bg-warning/20', isGoldenHourOn);
+          goldenHourBtn.classList.toggle('border-warning', isGoldenHourOn);
+          goldenHourBtn.classList.toggle('text-warning', isGoldenHourOn);
+          goldenHourBtn.classList.toggle('bg-dark-surface-container/85', !isGoldenHourOn);
+          goldenHourBtn.classList.toggle('border-dark-outline-variant', !isGoldenHourOn);
+          goldenHourBtn.classList.toggle('text-dark-on-surface', !isGoldenHourOn);
+          currentGoldenHourCss = isGoldenHourOn ? 'sepia(0.24) saturate(1.22) brightness(1.05) contrast(0.95) hue-rotate(-8deg)' : '';
+          applyFeedFilter();
+          showToast(isGoldenHourOn ? 'Golden Hour: Temperatura cálida suave' : 'Golden Hour desactivado');
+        });
+      }
+
+      function triggerFocusPulse() {
+        afReticle.classList.remove('af-pulse');
+        void afReticle.offsetWidth;
+        afReticle.classList.add('af-pulse');
+      }
+
+      const frontScreenFlash = document.getElementById('front-screen-flash');
+      let frontFlashTimer = null;
+
+      function triggerFrontScreenFlash(isFocusAssist) {
+        if (!isFrontCamera || typeof flashStates === 'undefined' || flashStates[flashIdx].mode === 'off') return false;
+        clearTimeout(frontFlashTimer);
+        frontScreenFlash.hidden = false;
+        frontScreenFlash.classList.remove('opacity-0', 'opacity-35', 'opacity-95');
+        frontScreenFlash.classList.add(isFocusAssist ? 'opacity-35' : 'opacity-95');
+        frontFlashTimer = setTimeout(() => {
+          frontScreenFlash.classList.remove('opacity-35', 'opacity-95');
+          frontScreenFlash.classList.add('opacity-0');
+          setTimeout(() => {
+            frontScreenFlash.hidden = true;
+          }, 150);
+        }, isFocusAssist ? 160 : 220);
+        return true;
+      }
+
+      // Initialize default Rosé Seda filter & transform
+      applyFeedFilter();
+      applyFeedTransform();
+
+      // Tap viewfinder stage to pulse autofocus (+ front-facing screen flash focus assist)
+      document.getElementById('viewfinder-stage').addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        triggerFocusPulse();
+        triggerFrontScreenFlash(true);
+      });
+
+      // Flash cycle (Spanish) with intermittent neon glow on active states
+      const flashStates = [
+        { label: 'Auto', icon: 'flash_auto', mode: 'auto', toast: 'Flash: Auto' },
+        { label: 'Sí', icon: 'flash_on', mode: 'on', toast: 'Flash: Activado' },
+        { label: 'No', icon: 'flash_off', mode: 'off', toast: 'Flash: Desactivado' }
+      ];
+      let flashIdx = 0;
+      const flashBtn = document.getElementById('flash-btn');
+      const flashIcon = document.getElementById('flash-icon');
+      const flashLabel = document.getElementById('flash-label');
+      flashBtn.addEventListener('click', () => {
+        flashIdx = (flashIdx + 1) % flashStates.length;
+        const st = flashStates[flashIdx];
+        flashIcon.textContent = st.icon;
+        flashLabel.textContent = st.label;
+
+        flashBtn.classList.remove(
+          'flash-neon-auto',
+          'flash-neon-on',
+          'border-dark-primary/70',
+          'border-dark-secondary/80',
+          'border-dark-outline-variant',
+          'text-dark-primary',
+          'text-dark-secondary',
+          'text-dark-on-surface-variant'
+        );
+
+        if (st.mode === 'auto') {
+          flashBtn.classList.add('flash-neon-auto', 'border-dark-primary/70', 'text-dark-primary');
+          flashIcon.className = 'material-symbols-outlined text-[16px] text-dark-primary';
+        } else if (st.mode === 'on') {
+          flashBtn.classList.add('flash-neon-on', 'border-dark-secondary/80', 'text-dark-secondary');
+          flashIcon.className = 'material-symbols-outlined text-[16px] text-dark-secondary';
+        } else {
+          flashBtn.classList.add('border-dark-outline-variant', 'text-dark-on-surface-variant');
+          flashIcon.className = 'material-symbols-outlined text-[16px] text-dark-on-surface-variant';
+        }
+        showToast(st.toast);
+      });
+
+      // Night mode toggle
+      const nightBtn = document.getElementById('night-btn');
+      const nightIcon = document.getElementById('night-icon');
+      const nightBanner = document.getElementById('night-banner');
+      function setNightMode(next) {
+        nightBtn.setAttribute('aria-pressed', String(next));
+        if (next) {
+          nightBtn.classList.remove('bg-dark-surface-container/80', 'border-dark-outline-variant', 'text-dark-on-surface');
+          nightBtn.classList.add('bg-dark-primary', 'border-dark-primary', 'text-dark-on-primary');
+          nightIcon.style.fontVariationSettings = "'FILL' 1";
+          nightBanner.hidden = false;
+        } else {
+          nightBtn.classList.add('bg-dark-surface-container/80', 'border-dark-outline-variant', 'text-dark-on-surface');
+          nightBtn.classList.remove('bg-dark-primary', 'border-dark-primary', 'text-dark-on-primary');
+          nightIcon.style.fontVariationSettings = "'FILL' 0";
+          nightBanner.hidden = true;
+        }
+      }
+      nightBtn.addEventListener('click', () => {
+        setNightMode(nightBtn.getAttribute('aria-pressed') !== 'true');
+      });
+
+      // 4K Resolution cycle
+      const resModes = ['HDR', '60 FPS', '30 FPS'];
+      let resIdx = 0;
+      const resBtn = document.getElementById('resolution-btn');
+      const resLabel = document.getElementById('resolution-label');
+      resBtn.addEventListener('click', () => {
+        resIdx = (resIdx + 1) % resModes.length;
+        resLabel.textContent = resModes[resIdx];
+      });
+
+      // Helper for toggling panels and syncing their trigger button
+      function setToggleVisual(btn, isOpen, isHeaderPill) {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', String(isOpen));
+        if (btn.id === 'af-status-pill') {
+          btn.classList.toggle('border-dark-primary/60', isOpen);
+          btn.classList.toggle('border-dark-outline-variant', !isOpen);
+          return;
+        }
+        if (isOpen) {
+          btn.classList.remove(isHeaderPill ? 'bg-dark-surface-container/80' : 'bg-dark-surface-container/85', 'border-dark-outline-variant', 'text-dark-on-surface');
+          btn.classList.add('bg-dark-primary', 'border-dark-primary', 'text-dark-on-primary');
+        } else {
+          btn.classList.add(isHeaderPill ? 'bg-dark-surface-container/80' : 'bg-dark-surface-container/85', 'border-dark-outline-variant', 'text-dark-on-surface');
+          btn.classList.remove('bg-dark-primary', 'border-dark-primary', 'text-dark-on-primary');
+        }
+      }
+
+      // Minimizable sub-panels
+      document.querySelectorAll('.panel-minimize-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panelId = btn.getAttribute('data-minimize-panel');
+          const toggleId = btn.getAttribute('data-toggle-btn');
+          const panel = document.getElementById(panelId);
+          const toggleBtn = document.getElementById(toggleId);
+          if (panel) panel.hidden = true;
+          setToggleVisual(toggleBtn, false, toggleId === 'settings-toggle-btn');
+        });
+      });
+
+      // Quick Settings panel toggle
+      const settingsToggleBtn = document.getElementById('settings-toggle-btn');
+      const settingsPanel = document.getElementById('settings-panel');
+      settingsToggleBtn.addEventListener('click', () => {
+        const next = settingsPanel.hidden;
+        settingsPanel.hidden = !next;
+        setToggleVisual(settingsToggleBtn, next, true);
+      });
+
+      // Focus & Scene panel toggle
+      const afStatusPill = document.getElementById('af-status-pill');
+      const focusScenePanel = document.getElementById('focus-scene-panel');
+      afStatusPill.addEventListener('click', () => {
+        const next = focusScenePanel.hidden;
+        focusScenePanel.hidden = !next;
+        setToggleVisual(afStatusPill, next, false);
+      });
+
+      // Quick Settings switches
+      function wireSettingChip(btnId, onToggle) {
+        const btn = document.getElementById(btnId);
+        const stateEl = btn.querySelector('.setting-state');
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          if (next) {
+            btn.classList.remove('bg-dark-surface-container-high', 'border-transparent', 'text-dark-on-surface-variant');
+            btn.classList.add('bg-dark-primary/15', 'border-dark-primary/50', 'text-dark-on-surface');
+            stateEl.textContent = 'Sí';
+            stateEl.classList.remove('text-dark-outline');
+            stateEl.classList.add('text-dark-primary');
+          } else {
+            btn.classList.add('bg-dark-surface-container-high', 'border-transparent', 'text-dark-on-surface-variant');
+            btn.classList.remove('bg-dark-primary/15', 'border-dark-primary/50', 'text-dark-on-surface');
+            stateEl.textContent = 'No';
+            stateEl.classList.add('text-dark-outline');
+            stateEl.classList.remove('text-dark-primary');
+          }
+          if (onToggle) onToggle(next);
+        });
+      }
+
+      const gridOverlay = document.getElementById('grid-overlay');
+      wireSettingChip('grid-toggle-btn', (on) => {
+        gridOverlay.hidden = !on;
+      });
+      wireSettingChip('hevc-toggle-btn', (on) => {
+        showToast(on ? '4K HEVC activado' : '4K HEVC desactivado');
+      });
+      wireSettingChip('hr-motor-toggle-btn', (on) => {
+        isHrMotorOn = on;
+        syncFrontCameraUi();
+      });
+      wireSettingChip('mirror-toggle-btn', (on) => {
+        isMirrorSelfie = on;
+        applyFeedTransform();
+      });
+      wireSettingChip('sys-sync-toggle-btn', (on) => {
+        isSysSyncOn = on;
+        const badge = document.getElementById('sys-sync-badge');
+        if (badge) {
+          badge.textContent = on ? 'NPU Sinc.' : 'Manual';
+          badge.classList.toggle('text-success', on);
+          badge.classList.toggle('text-dark-on-surface-variant', !on);
+        }
+        showToast(on ? 'Sincronización nativa del sistema activa' : 'Sincronización del sistema pausada');
+      });
+      wireSettingChip('smart-erase-toggle-btn', (on) => {
+        isSmartEraseOn = on;
+        const bar = document.getElementById('ai-erase-bar');
+        if (bar) bar.hidden = !on;
+        showToast(on ? 'Borrado IA del sistema activado' : 'Borrado IA desactivado');
+      });
+
+      const histogramOverlay = document.getElementById('histogram-overlay');
+      const histogramCanvas = document.getElementById('histogram-canvas');
+      const histogramEvLabel = document.getElementById('histogram-ev-label');
+
+      function renderHistogram() {
+        if (!histogramCanvas || histogramOverlay.hidden) return;
+        const ctx = histogramCanvas.getContext('2d');
+        if (!ctx) return;
+        const w = histogramCanvas.width;
+        const h = histogramCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle exposure zone gridlines
+        ctx.strokeStyle = 'rgba(132, 147, 150, 0.22)';
+        ctx.lineWidth = 1;
+        [0.25, 0.5, 0.75].forEach((pos) => {
+          const x = Math.round(w * pos) + 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        });
+
+        // Compute exposure shift from Night Mode, ISO, and Studio Light
+        const isoVal = typeof proIso !== 'undefined' ? parseInt(proIso, 10) : 100;
+        const isoShift = Math.log2(isoVal / 100) * 0.35;
+        const nightShift = nightBtn.getAttribute('aria-pressed') === 'true' ? 0.4 : 0;
+        const ev = Math.max(-2.0, Math.min(2.0, isoShift + nightShift - 0.1));
+        if (histogramEvLabel) {
+          histogramEvLabel.textContent = `${ev >= 0 ? '+' : ''}${ev.toFixed(1)} EV`;
+        }
+        const centerShift = ev * 12;
+
+        // Draw luminance curve
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 2) {
+          const nx = x - centerShift;
+          const shadows = Math.exp(-Math.pow((nx - w * 0.28) / 18, 2)) * 0.78;
+          const midtones = Math.exp(-Math.pow((nx - w * 0.54) / 22, 2)) * 0.92;
+          const highlights = Math.exp(-Math.pow((nx - w * 0.80) / 14, 2)) * 0.48;
+          const val = Math.min(0.95, shadows + midtones + highlights);
+          const y = h - val * (h - 4);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, 'rgba(0, 229, 255, 0.25)');
+        grad.addColorStop(0.55, 'rgba(224, 226, 236, 0.30)');
+        grad.addColorStop(1, 'rgba(255, 74, 142, 0.32)');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = '#00E5FF';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      }
+
+      wireSettingChip('histogram-toggle-btn', (on) => {
+        histogramOverlay.hidden = !on;
+        if (on) renderHistogram();
+        showToast(on ? 'Histograma en vivo activado' : 'Histograma oculto');
+      });
+
+      function wireResGroup(selector, labelAttr, toastPrefix) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => {
+              b.setAttribute('aria-pressed', 'false');
+              b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+              b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+            btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+            resLabel.textContent = btn.getAttribute('data-res-badge');
+            showToast(`${toastPrefix}: ${btn.getAttribute(labelAttr)}`);
+          });
+        });
+      }
+      wireResGroup('.photo-res-btn', 'data-photo-res', 'Resolución Foto');
+      wireResGroup('.video-res-btn', 'data-video-res', 'Resolución Video');
+
+      // Focus modes
+      const focusModeBtns = document.querySelectorAll('.focus-mode-btn');
+      const afStatusText = document.getElementById('af-status-text');
+      const afDot = document.getElementById('af-dot');
+      focusModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          focusModeBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+
+          afStatusText.textContent = btn.getAttribute('data-focus-mode');
+          currentFocusShort = btn.getAttribute('data-focus-short') || 'AF-C';
+          focusBadge.textContent = `${currentFocusShort} · ${currentFocal}`;
+          afDot.classList.toggle('bg-warning', currentFocusShort === 'MF');
+          afDot.classList.toggle('bg-success', currentFocusShort !== 'MF');
+          triggerFocusPulse();
+        });
+      });
+
+      // Scene modes
+      const sceneModeBtns = document.querySelectorAll('.scene-mode-btn');
+      const sceneTones = {
+        'Retrato': '',
+        'Noche Glam': 'brightness(0.94) contrast(1.12)',
+        'Hora Dorada': 'sepia(0.16) saturate(1.15)',
+        'Estudio': 'contrast(1.1) brightness(1.03)'
+      };
+      sceneModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sceneModeBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+
+          const scene = btn.getAttribute('data-scene-mode');
+          currentSceneTone = sceneTones[scene] || '';
+          applyFeedFilter();
+          if (scene === 'Noche Glam') {
+            setNightMode(true);
+          } else if (nightBtn.getAttribute('aria-pressed') === 'true') {
+            setNightMode(false);
+          }
+          showToast(`Escena: ${scene}`);
+        });
+      });
+
+      // Dedicated HD Front Camera HR Motor mode & flip
+      const frontHdPill = document.getElementById('front-hd-pill');
+      const frontHdIcon = document.getElementById('front-hd-icon');
+      const frontHdText = document.getElementById('front-hd-text');
+      const flipBtn = document.getElementById('flip-btn');
+      const zoomReadout = document.getElementById('zoom-clarity-readout');
+
+      function syncFrontCameraUi() {
+        frontHdPill.setAttribute('aria-pressed', String(isFrontCamera));
+        if (isFrontCamera) {
+          frontHdIcon.textContent = 'camera_front';
+          frontHdText.textContent = isHrMotorOn ? 'Motor ↑ 4K' : 'Auto ↑ HD';
+          zoomReadout.textContent = `${currentFocal} · ${isHrMotorOn ? 'Escala Auto ↑ HD / 4K UHD' : 'Selfie HD'}`;
+          shutterBtn.setAttribute('aria-label', 'Capturar foto con escalado 4K');
+        } else {
+          frontHdIcon.textContent = 'camera_rear';
+          frontHdText.textContent = 'Trasera · 4K';
+          zoomReadout.textContent = `${currentFocal} · Óptica 4K Pro`;
+          shutterBtn.setAttribute('aria-label', 'Capturar foto 4K');
+        }
+        applyFeedTransform();
+      }
+
+      function toggleFrontRear() {
+        isFrontCamera = !isFrontCamera;
+        syncFrontCameraUi();
+        triggerFocusPulse();
+        showToast(isFrontCamera ? 'Escalado automático ↑ 4K activo' : 'Cámara Trasera 4K activa');
+      }
+
+      frontHdPill.addEventListener('click', toggleFrontRear);
+      flipBtn.addEventListener('click', toggleFrontRear);
+
+      // Beauty panel toggle & selfie enhancement sliders (skin smoothing + lighting)
+      const beautyToggle = document.getElementById('beauty-toggle-btn');
+      const beautyPanel = document.getElementById('beauty-panel');
+      const skinSmoothSlider = document.getElementById('skin-smooth-slider');
+      const skinSmoothVal = document.getElementById('skin-smooth-val');
+      const beautySlider = document.getElementById('beauty-slider');
+      const beautyVal = document.getElementById('beauty-value-label');
+      const presetBtns = document.querySelectorAll('.beauty-preset-btn');
+
+      function updateSelfieEnhancement() {
+        const smoothPct = Number(skinSmoothSlider.value);
+        const lightPct = Number(beautySlider.value);
+        const softBlur = (smoothPct / 100) * 0.45;
+        const softContrast = 1 - (smoothPct / 100) * 0.06;
+        const selfieBrightness = 0.96 + (lightPct / 100) * 0.14;
+        const selfieSaturate = 1 + (lightPct / 100) * 0.08;
+        currentSelfieToneCss = `brightness(${selfieBrightness.toFixed(2)}) contrast(${softContrast.toFixed(2)}) saturate(${selfieSaturate.toFixed(2)})${softBlur > 0.02 ? ` blur(${softBlur.toFixed(2)}px)` : ''}`;
+        applyFeedFilter();
+      }
+
+      beautyToggle.addEventListener('click', () => {
+        const next = beautyPanel.hidden;
+        beautyPanel.hidden = !next;
+        setToggleVisual(beautyToggle, next, false);
+      });
+
+      skinSmoothSlider.addEventListener('input', () => {
+        skinSmoothVal.textContent = skinSmoothSlider.value + '%';
+        updateSelfieEnhancement();
+      });
+
+      beautySlider.addEventListener('input', () => {
+        beautyVal.textContent = beautySlider.value + '%';
+        updateSelfieEnhancement();
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant', 'border-transparent');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant', 'border-transparent');
+          const v = btn.getAttribute('data-beauty-value');
+          const s = btn.getAttribute('data-smooth-value') || v;
+          beautySlider.value = v;
+          beautyVal.textContent = v + '%';
+          skinSmoothSlider.value = s;
+          skinSmoothVal.textContent = s + '%';
+          updateSelfieEnhancement();
+        });
+      });
+
+      updateSelfieEnhancement();
+
+      // Minimized Dynamic Zoom Controls (Show numerical values only while zooming)
+      const zoomMiniBtn = document.getElementById('zoom-mini-btn');
+      const zoomControlsGroup = document.getElementById('zoom-controls-group');
+      const zoomBtns = document.querySelectorAll('.zoom-chip-btn');
+      let zoomAutoHideTimer = null;
+
+      function setZoomExpanded(expanded) {
+        zoomControlsGroup.hidden = !expanded;
+        zoomMiniBtn.hidden = expanded;
+        zoomMiniBtn.setAttribute('aria-expanded', String(expanded));
+        if (zoomAutoHideTimer) clearTimeout(zoomAutoHideTimer);
+        if (expanded) {
+          zoomAutoHideTimer = setTimeout(() => {
+            setZoomExpanded(false);
+          }, 2800);
+        }
+      }
+
+      zoomMiniBtn.addEventListener('click', () => {
+        setZoomExpanded(true);
+      });
+
+      zoomBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          zoomBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('text-dark-on-surface-variant');
+
+          const zoom = parseFloat(btn.getAttribute('data-zoom'));
+          currentFocal = btn.getAttribute('data-focal');
+          const zoomText = btn.textContent.trim();
+          const modeLabel = isFrontCamera
+            ? (zoom < 1 ? 'Selfie Amplia ↑ 4K' : zoom >= 2 ? 'Primer Plano ↑ 4K' : zoom >= 1.5 ? 'Retrato ↑ UHD' : (isHrMotorOn ? 'Escala Auto ↑ 4K' : 'Selfie HD'))
+            : (zoom >= 2 ? 'Teleobjetivo Sin Pérdida' : zoom < 1 ? 'Ultra Gran Angular 4K' : 'Óptica 4K Pro');
+          zoomReadout.textContent = `${zoomText} · ${currentFocal} · ${modeLabel}`;
+          focusBadge.textContent = `${currentFocusShort} · ${currentFocal}`;
+          currentZoomScale = zoom === 0.8 ? 1.0 : zoom === 1.0 ? 1.03 : zoom === 1.5 ? 1.12 : 1.24;
+          applyFeedTransform();
+          triggerFocusPulse();
+          setZoomExpanded(true);
+        });
+      });
+
+      // Mode switcher, Dedicated 'Más' Menu & Contextual Mode Options (Portrait, Pro, Specialized)
+      const modeBtns = document.querySelectorAll('.mode-tab-btn');
+      const drawerModeBtns = document.querySelectorAll('.drawer-mode-btn');
+      const modesMoreBtn = document.getElementById('modes-more-btn');
+      const modesDrawerPanel = document.getElementById('modes-drawer-panel');
+      const activeExtraModePill = document.getElementById('active-extra-mode-pill');
+      const modeOptionsPanel = document.getElementById('mode-options-panel');
+      const modeOptionsIcon = document.getElementById('mode-options-icon');
+      const modeOptionsTitle = document.getElementById('mode-options-title');
+      const modeOptionsBadge = document.getElementById('mode-options-badge');
+      const portraitOptionsGroup = document.getElementById('portrait-options-group');
+      const proOptionsGroup = document.getElementById('pro-options-group');
+      const specialOptionsGroup = document.getElementById('special-options-group');
+      const specialOptionsLabel = document.getElementById('special-options-label');
+      const specialOptionsChips = document.getElementById('special-options-chips');
+      const shutterInner = document.getElementById('shutter-inner');
+      const shutterBtn = document.getElementById('shutter-btn');
+
+      let proAperture = 'f/2.0';
+      let proIso = '100';
+      let proShutter = '1/250s';
+      let proWb = 'Auto';
+      let proFx = 'Estándar';
+      let portraitF = 'f/1.8';
+
+      const specialModeConfigs = {
+        'MULTIVIDEO': { icon: 'view_quilt', title: 'Multivideo', label: 'Diseño', options: ['Doble Vista', 'PiP', 'Dividida'] },
+        'CÁMARA LENTA': { icon: 'slow_motion_video', title: 'Cámara Lenta', label: 'Velocidad', options: ['120 FPS', '240 FPS', '960 FPS'] },
+        'PANORÁMICA': { icon: 'panorama', title: 'Panorámica', label: 'Ángulo', options: ['180°', '360°', 'Vertical'] },
+        'TIME-LAPSE': { icon: 'timelapse', title: 'Time-lapse', label: 'Intervalo', options: ['5×', '15×', '30×', '60×'] },
+        'SUPER MACRO': { icon: 'macro_off', title: 'Super Macro', label: 'Distancia', options: ['0.03m AF', '0.05m', 'Fijo'] },
+        'ALTA RESOLUCIÓN': { icon: 'high_quality', title: 'Alta Resolución', label: 'Sensor', options: ['108 MP', '50 MP', 'RAW+JPG'] },
+        'HISTORIA': { icon: 'amp_stories', title: 'Historia', label: 'Duración', options: ['15s', '30s', '60s'] },
+        'ESCÁNER DOCS': { icon: 'document_scanner', title: 'Escáner Docs', label: 'Mejora', options: ['Auto Borde', 'B&N Nítido', 'Color HD'] }
+      };
+
+      function updateProBadge() {
+        if (activeMode === 'PROFESIONAL') {
+          modeOptionsBadge.textContent = `· ${proAperture} · ISO ${proIso} · ${proShutter}`;
+        }
+      }
+
+      function selectCameraMode(mode) {
+        activeMode = mode;
+        const isCoreTab = Array.from(modeBtns).some((b) => b.getAttribute('data-mode') === mode);
+
+        modeBtns.forEach((b) => {
+          const match = b.getAttribute('data-mode') === mode;
+          if (match) {
+            b.setAttribute('aria-current', 'true');
+            b.classList.add('mode-active-neon', 'bg-dark-primary/15', 'border-dark-primary/60', 'px-gutter-sm', 'text-label-lg', 'text-dark-primary');
+            b.classList.remove('border-transparent', 'px-gutter-xs', 'text-label-sm', 'text-dark-on-surface-variant');
+          } else {
+            b.removeAttribute('aria-current');
+            b.classList.remove('mode-active-neon', 'bg-dark-primary/15', 'border-dark-primary/60', 'px-gutter-sm', 'text-label-lg', 'text-dark-primary');
+            b.classList.add('border-transparent', 'px-gutter-xs', 'text-label-sm', 'text-dark-on-surface-variant');
+          }
+        });
+
+        drawerModeBtns.forEach((b) => {
+          const match = b.getAttribute('data-mode') === mode;
+          b.classList.toggle('bg-dark-primary/15', match);
+          b.classList.toggle('border-dark-primary', match);
+          b.classList.toggle('text-dark-primary', match);
+          b.classList.toggle('bg-dark-surface-container-high/80', !match);
+          b.classList.toggle('border-transparent', !match);
+          b.classList.toggle('text-dark-on-surface-variant', !match);
+        });
+
+        if (isCoreTab) {
+          activeExtraModePill.hidden = true;
+        } else {
+          activeExtraModePill.textContent = mode;
+          activeExtraModePill.hidden = false;
+        }
+
+        if (mode === 'SELFIE' && !isFrontCamera) {
+          isFrontCamera = true;
+          syncFrontCameraUi();
+        }
+
+        const isVideoLike = ['VIDEO 4K', 'MULTIVIDEO', 'CÁMARA LENTA', 'TIME-LAPSE', 'HISTORIA'].includes(mode);
+        if (isVideoLike) {
+          resLabel.textContent = mode === 'CÁMARA LENTA' ? '120 FPS' : '60 FPS';
+          shutterInner.classList.remove('bg-dark-on-surface', 'w-full', 'h-full');
+          shutterInner.classList.add('bg-danger', 'w-8', 'h-8');
+          shutterBtn.setAttribute('aria-label', `Grabar en modo ${mode}`);
+        } else {
+          resLabel.textContent = mode === 'ALTA RESOLUCIÓN' ? '108 MP' : 'HDR';
+          shutterInner.classList.add('bg-dark-on-surface', 'w-full', 'h-full');
+          shutterInner.classList.remove('bg-danger', 'w-8', 'h-8');
+          shutterBtn.setAttribute('aria-label', `Capturar en modo ${mode}`);
+        }
+
+        // Contextual Mode Options Panel
+        portraitOptionsGroup.hidden = true;
+        proOptionsGroup.hidden = true;
+        specialOptionsGroup.hidden = true;
+
+        if (mode === 'RETRATO') {
+          modeOptionsIcon.textContent = 'portrait';
+          modeOptionsTitle.textContent = 'Opciones Retrato';
+          modeOptionsBadge.textContent = `· ${portraitF}`;
+          portraitOptionsGroup.hidden = false;
+          modeOptionsPanel.hidden = false;
+        } else if (mode === 'PROFESIONAL') {
+          modeOptionsIcon.textContent = 'camera';
+          modeOptionsTitle.textContent = 'Modo Profesional';
+          updateProBadge();
+          proOptionsGroup.hidden = false;
+          modeOptionsPanel.hidden = false;
+        } else if (mode === 'STICKERS') {
+          modeOptionsPanel.hidden = true;
+          emojiPanel.hidden = false;
+          setToggleVisual(emojiToggleBtn, true, false);
+        } else if (specialModeConfigs[mode]) {
+          const cfg = specialModeConfigs[mode];
+          modeOptionsIcon.textContent = cfg.icon;
+          modeOptionsTitle.textContent = cfg.title;
+          modeOptionsBadge.textContent = `· ${cfg.options[0]}`;
+          specialOptionsLabel.textContent = cfg.label;
+          specialOptionsChips.innerHTML = '';
+          cfg.options.forEach((opt, idx) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = idx === 0
+              ? 'tactile-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums'
+              : 'tactile-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums';
+            chip.textContent = opt;
+            chip.addEventListener('click', () => {
+              Array.from(specialOptionsChips.children).forEach((c) => {
+                c.className = 'tactile-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-surface-container-high text-dark-on-surface-variant tabular-nums';
+              });
+              chip.className = 'tactile-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm bg-dark-primary text-dark-on-primary tabular-nums';
+              modeOptionsBadge.textContent = `· ${opt}`;
+            });
+            specialOptionsChips.appendChild(chip);
+          });
+          specialOptionsGroup.hidden = false;
+          modeOptionsPanel.hidden = false;
+        } else {
+          modeOptionsPanel.hidden = true;
+        }
+
+        modesDrawerPanel.hidden = true;
+        setToggleVisual(modesMoreBtn, false, false);
+        showToast(`Modo: ${mode}`);
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectCameraMode(btn.getAttribute('data-mode')));
+      });
+      drawerModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectCameraMode(btn.getAttribute('data-mode')));
+      });
+      modesMoreBtn.addEventListener('click', () => {
+        const next = modesDrawerPanel.hidden;
+        modesDrawerPanel.hidden = !next;
+        setToggleVisual(modesMoreBtn, next, false);
+      });
+
+      // Portrait & Depth of Field Controls (Background / Foreground Blur + Aperture + Intensity)
+      const dofToggleBtn = document.getElementById('dof-toggle-btn');
+      const dofBlurOverlay = document.getElementById('dof-blur-overlay');
+      const portraitTargetBtns = document.querySelectorAll('.portrait-target-btn');
+      const portraitFBtns = document.querySelectorAll('.portrait-f-btn');
+      const portraitBlurSlider = document.getElementById('portrait-blur-slider');
+      const portraitBlurVal = document.getElementById('portrait-blur-val');
+
+      function updateDofBlurOverlay() {
+        const level = parseInt(portraitBlurSlider.value, 10);
+        if (!isDofActive || level === 0) {
+          dofBlurOverlay.hidden = true;
+          return;
+        }
+        const apertureFactor = portraitF === 'f/1.4' ? 1.25 : portraitF === 'f/1.8' ? 1.0 : portraitF === 'f/2.8' ? 0.72 : 0.45;
+        const blurPx = ((level / 100) * 10 * apertureFactor).toFixed(1);
+        dofBlurOverlay.style.backdropFilter = `blur(${blurPx}px)`;
+        dofBlurOverlay.style.webkitBackdropFilter = `blur(${blurPx}px)`;
+        if (dofTarget === 'Primer Plano') {
+          const fgMask = 'linear-gradient(to top, black 0%, rgba(0,0,0,0.7) 24%, transparent 52%)';
+          dofBlurOverlay.style.maskImage = fgMask;
+          dofBlurOverlay.style.webkitMaskImage = fgMask;
+        } else {
+          const bgMask = 'radial-gradient(circle at 50% 42%, transparent 24%, black 68%)';
+          dofBlurOverlay.style.maskImage = bgMask;
+          dofBlurOverlay.style.webkitMaskImage = bgMask;
+        }
+        dofBlurOverlay.hidden = false;
+      }
+
+      dofToggleBtn.addEventListener('click', () => {
+        const opening = modeOptionsPanel.hidden || portraitOptionsGroup.hidden;
+        if (opening) {
+          isDofActive = true;
+          portraitOptionsGroup.hidden = false;
+          proOptionsGroup.hidden = true;
+          specialOptionsGroup.hidden = true;
+          modeOptionsIcon.textContent = 'lens_blur';
+          modeOptionsTitle.textContent = 'Profundidad · Retrato';
+          modeOptionsBadge.textContent = `· ${dofTarget} · ${portraitF}`;
+          modeOptionsPanel.hidden = false;
+          setToggleVisual(dofToggleBtn, true, false);
+          updateDofBlurOverlay();
+        } else {
+          modeOptionsPanel.hidden = true;
+          setToggleVisual(dofToggleBtn, false, false);
+        }
+      });
+
+      portraitTargetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          portraitTargetBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          dofTarget = btn.getAttribute('data-dof-target');
+          isDofActive = true;
+          modeOptionsBadge.textContent = `· ${dofTarget} · ${portraitF}`;
+          updateDofBlurOverlay();
+          showToast(`Desenfoque: ${dofTarget}`);
+        });
+      });
+
+      portraitFBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          portraitFBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          portraitF = btn.getAttribute('data-portrait-f');
+          isDofActive = true;
+          modeOptionsBadge.textContent = `· ${dofTarget} · ${portraitF}`;
+          updateDofBlurOverlay();
+        });
+      });
+      portraitBlurSlider.addEventListener('input', () => {
+        portraitBlurVal.textContent = portraitBlurSlider.value + '%';
+        isDofActive = true;
+        updateDofBlurOverlay();
+      });
+
+      // Professional Mode Manual Controls (Aperture, ISO, Shutter, White Balance, Effects)
+      function wireProGroup(selector, attr, onSelect) {
+        const btns = document.querySelectorAll(selector);
+        btns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            btns.forEach((b) => {
+              b.setAttribute('aria-pressed', 'false');
+              b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+              b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+            });
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+            btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+            onSelect(btn.getAttribute(attr), btn);
+          });
+        });
+      }
+
+      wireProGroup('.pro-aperture-btn', 'data-pro-aperture', (val) => {
+        proAperture = val;
+        updateProBadge();
+      });
+      wireProGroup('.pro-iso-btn', 'data-pro-iso', (val) => {
+        proIso = val;
+        updateProBadge();
+      });
+      wireProGroup('.pro-shutter-btn', 'data-pro-shutter', (val) => {
+        proShutter = val;
+        updateProBadge();
+      });
+      wireProGroup('.pro-wb-btn', 'data-pro-wb', (val, btn) => {
+        proWb = val;
+        currentProWbCss = btn.getAttribute('data-wb-css') || '';
+        applyFeedFilter();
+        showToast(`Blancos: ${val}`);
+      });
+      wireProGroup('.pro-fx-btn', 'data-pro-fx', (val, btn) => {
+        proFx = val;
+        currentProFxCss = btn.getAttribute('data-fx-css') || '';
+        applyFeedFilter();
+        showToast(`Efecto Pro: ${val}`);
+      });
+
+      // Intelligent Virtual Studio Lighting & Optimal Angle Guidance
+      const studioLightToggleBtn = document.getElementById('studio-light-toggle-btn');
+      const studioLightPanel = document.getElementById('studio-light-panel');
+      const angleGuidePill = document.getElementById('angle-guide-pill');
+      const angleGuideText = document.getElementById('angle-guide-text');
+      const angleGuideDot = document.getElementById('angle-guide-dot');
+      const studioAngleStatus = document.getElementById('studio-angle-status');
+      const studioLightOverlay = document.getElementById('studio-light-overlay');
+      const studioLightSlider = document.getElementById('studio-light-slider');
+      const studioLightValueLabel = document.getElementById('studio-light-value-label');
+      const studioLightBtns = document.querySelectorAll('.studio-light-btn');
+      const studioAngleBtns = document.querySelectorAll('.studio-angle-btn');
+
+      let currentLightMode = 'Aro de Luz';
+      let currentAngleLabel = '+15° Óptimo';
+      let currentAngleKey = 'centro';
+
+      function updateStudioLightingOverlay() {
+        const intensity = parseInt(studioLightSlider.value, 10) / 100;
+        studioLightOverlay.style.opacity = String(intensity);
+        const posX = currentAngleKey === 'izq' ? '32%' : currentAngleKey === 'der' ? '68%' : '50%';
+        if (currentLightMode === 'Natural') {
+          studioLightOverlay.style.background = `radial-gradient(circle at ${posX} 40%, rgba(235, 224, 227, 0.10) 0%, transparent 65%)`;
+        } else if (currentLightMode === 'Contorno') {
+          studioLightOverlay.style.background = `linear-gradient(105deg, rgba(250, 176, 222, 0.24) 0%, transparent 45%, rgba(225, 188, 209, 0.18) 100%)`;
+        } else if (currentLightMode === 'Halo') {
+          studioLightOverlay.style.background = `radial-gradient(circle at ${posX} 35%, rgba(250, 176, 222, 0.30) 0%, rgba(191, 123, 167, 0.12) 45%, transparent 78%)`;
+        } else {
+          studioLightOverlay.style.background = `radial-gradient(circle at ${posX} 38%, rgba(250, 176, 222, 0.22) 0%, rgba(235, 224, 227, 0.08) 38%, transparent 72%)`;
+        }
+        angleGuideText.textContent = `Ángulo ${currentAngleLabel} · ${currentLightMode}`;
+      }
+
+      function toggleStudioLightPanel() {
+        const next = studioLightPanel.hidden;
+        studioLightPanel.hidden = !next;
+        setToggleVisual(studioLightToggleBtn, next, false);
+        angleGuidePill.setAttribute('aria-pressed', String(next));
+      }
+
+      studioLightToggleBtn.addEventListener('click', toggleStudioLightPanel);
+      angleGuidePill.addEventListener('click', toggleStudioLightPanel);
+
+      studioLightBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          studioLightBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          currentLightMode = btn.getAttribute('data-light-mode');
+          updateStudioLightingOverlay();
+        });
+      });
+
+      studioAngleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          studioAngleBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          currentAngleKey = btn.getAttribute('data-light-angle');
+          currentAngleLabel = btn.getAttribute('data-angle-label');
+          const isOptimal = currentAngleKey === 'centro';
+          angleGuideDot.classList.toggle('bg-success', isOptimal);
+          angleGuideDot.classList.toggle('bg-warning', !isOptimal);
+          studioAngleStatus.textContent = isOptimal ? '· Óptimo' : '· Ajustar';
+          studioAngleStatus.classList.toggle('text-success', isOptimal);
+          studioAngleStatus.classList.toggle('text-warning', !isOptimal);
+          updateStudioLightingOverlay();
+        });
+      });
+
+      studioLightSlider.addEventListener('input', () => {
+        studioLightValueLabel.textContent = studioLightSlider.value + '%';
+        updateStudioLightingOverlay();
+      });
+      updateStudioLightingOverlay();
+
+      // Filter thumbnail previews & toggle
+      const filterToggleBtn = document.getElementById('filter-toggle-btn');
+      const filterPanel = document.getElementById('filter-panel');
+      const filterThumbBtns = document.querySelectorAll('.filter-thumb-btn');
+      const activeFilterName = document.getElementById('active-filter-name');
+
+      filterToggleBtn.addEventListener('click', () => {
+        const next = filterPanel.hidden;
+        filterPanel.hidden = !next;
+        setToggleVisual(filterToggleBtn, next, false);
+      });
+
+      filterThumbBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterThumbBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('border-dark-primary', 'bg-dark-primary/20');
+            b.classList.add('border-transparent', 'bg-dark-surface-container-high/60');
+            const lbl = b.querySelector('span');
+            if (lbl) {
+              lbl.classList.remove('text-dark-primary');
+              lbl.classList.add('text-dark-on-surface-variant');
+            }
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('border-dark-primary', 'bg-dark-primary/20');
+          btn.classList.remove('border-transparent', 'bg-dark-surface-container-high/60');
+          const lbl = btn.querySelector('span');
+          if (lbl) {
+            lbl.classList.add('text-dark-primary');
+            lbl.classList.remove('text-dark-on-surface-variant');
+          }
+          currentFilterName = btn.getAttribute('data-filter-name');
+          currentFilterCss = btn.getAttribute('data-filter-css');
+          activeFilterName.textContent = currentArtStyleName !== 'Ninguno'
+            ? `· ${currentFilterName} + ${currentArtStyleName}`
+            : `· ${currentFilterName}`;
+          applyFeedFilter();
+        });
+      });
+
+      const artStyleBtns = document.querySelectorAll('.art-style-btn');
+      artStyleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          artStyleBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          currentArtStyleName = btn.getAttribute('data-art-style');
+          currentArtStyleCss = btn.getAttribute('data-art-css') || '';
+          activeFilterName.textContent = currentArtStyleName !== 'Ninguno'
+            ? `· ${currentFilterName} + ${currentArtStyleName}`
+            : `· ${currentFilterName}`;
+          applyFeedFilter();
+          showToast(currentArtStyleName === 'Ninguno' ? 'Estilo artístico desactivado' : `Estilo: ${currentArtStyleName}`);
+        });
+      });
+
+      const landscapeSceneBtns = document.querySelectorAll('.landscape-scene-btn');
+      landscapeSceneBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          landscapeSceneBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface-variant');
+          const sceneName = btn.getAttribute('data-landscape-scene') || 'Auto';
+          currentLandscapeCss = btn.getAttribute('data-landscape-css') || '';
+          applyFeedFilter();
+          showToast(sceneName === 'Auto' ? 'Paisaje IA: Detección automática' : `Paisaje IA: ${sceneName}`);
+        });
+      });
+
+      // Emoji sticker insertion & toggle
+      const emojiToggleBtn = document.getElementById('emoji-toggle-btn');
+      const emojiPanel = document.getElementById('emoji-panel');
+      const emojiStage = document.getElementById('emoji-stage');
+      const emojiInsertBtns = document.querySelectorAll('.emoji-insert-btn');
+      const emojiClearBtn = document.getElementById('emoji-clear-btn');
+
+      emojiToggleBtn.addEventListener('click', () => {
+        const next = emojiPanel.hidden;
+        emojiPanel.hidden = !next;
+        setToggleVisual(emojiToggleBtn, next, false);
+      });
+
+      emojiInsertBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (emojiStage.children.length >= 6) {
+            emojiStage.removeChild(emojiStage.firstElementChild);
+          }
+          const chip = document.createElement('span');
+          chip.className = 'emoji-pop emoji-glyph inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-lowest/75 border border-dark-outline-variant/70 backdrop-blur-md text-headline-md select-none cursor-pointer';
+          chip.textContent = btn.getAttribute('data-emoji');
+          chip.title = 'Toca para quitar sticker';
+          chip.addEventListener('click', () => chip.remove());
+          emojiStage.appendChild(chip);
+        });
+      });
+
+      emojiClearBtn.addEventListener('click', () => {
+        emojiStage.innerHTML = '';
+      });
+
+      // Capture & Rapid Capture -> Bottom-left Thumbnail -> Review Modal + Native AI Smart Erasure
+      const rapidCaptureBtn = document.getElementById('rapid-capture-btn');
+      const recentCaptureBtn = document.getElementById('recent-capture-btn');
+      const recentCapturePlaceholder = document.getElementById('recent-capture-placeholder');
+      const recentCaptureImg = document.getElementById('recent-capture-img');
+      const capturePendingDot = document.getElementById('capture-pending-dot');
+      const capturePreviewModal = document.getElementById('capture-preview-modal');
+      const previewModalImg = document.getElementById('preview-modal-img');
+      const previewMetaLabel = document.getElementById('preview-meta-label');
+      const closePreviewBtn = document.getElementById('close-preview-btn');
+      const deleteCaptureBtn = document.getElementById('delete-capture-btn');
+      const saveCaptureBtn = document.getElementById('save-capture-btn');
+      const aiEraseStatusPill = document.getElementById('ai-erase-status-pill');
+      const aiEraseStatusText = document.getElementById('ai-erase-status-text');
+      const aiEraseUndoBtn = document.getElementById('ai-erase-undo-btn');
+      const aiEraseTargetBtns = document.querySelectorAll('.ai-erase-target-btn');
+      let hasCapturedPhoto = false;
+      let originalCapturedFilter = '';
+
+      function resetAiEraseState() {
+        aiEraseStatusPill.hidden = true;
+        aiEraseUndoBtn.hidden = true;
+        aiEraseTargetBtns.forEach((b) => {
+          b.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+          b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface', 'border-dark-outline-variant');
+        });
+      }
+
+      function performCapture(isRapid) {
+        const usedFrontFlash = triggerFrontScreenFlash(false);
+        if (usedFrontFlash) {
+          triggerFocusPulse();
+        }
+        shutterFlash.classList.remove('opacity-0');
+        shutterFlash.classList.add('opacity-100');
+        setTimeout(() => {
+          shutterFlash.classList.remove('opacity-100');
+          shutterFlash.classList.add('opacity-0');
+        }, 140);
+
+        hasCapturedPhoto = true;
+        const clarityBoost = isHrMotorOn ? 'contrast(1.03) saturate(1.02)' : '';
+        originalCapturedFilter = [viewfinderFeed.style.filter, clarityBoost].filter(Boolean).join(' ');
+        recentCapturePlaceholder.hidden = true;
+        recentCaptureImg.hidden = false;
+        recentCaptureImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug';
+        recentCaptureImg.style.filter = originalCapturedFilter;
+        recentCaptureImg.style.transform = 'scale(1.12)';
+        setTimeout(() => {
+          recentCaptureImg.style.transform = 'scale(1)';
+        }, 180);
+
+        pendingCapture = true;
+        capturePendingDot.hidden = false;
+        resetAiEraseState();
+        previewModalImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrA_pnaJ4I5S4Fy6DxrF8BMzlFPU0v7GFGeBJqblch-wei7DiXW43anJ8ZKdgz6GZJGy3Yfn7wwkbqKPk4CbEMpS27oboVoZLYKcjmUQ571rfBTPzQCgMwmpjbEQu7IhkyeY8B6O89pNYUfne3CtHB16FQVOS79TuWMLelniuTMzE7PdwQnp6QGoQu5AWPk1RJ2IpvRzU86pmBh1Qa36RbD-2iL8liUvlniUf96JPdYyOh__RzAtR6l8KPV1Ug';
+        previewModalImg.style.filter = originalCapturedFilter;
+        previewModalImg.style.transform = (isFrontCamera && isMirrorSelfie) ? 'scaleX(-1)' : 'none';
+        const flashTag = usedFrontFlash ? ' · Flash Pantalla HD' : '';
+        previewMetaLabel.textContent = `${activeMode} · ${resLabel.textContent}${flashTag} · ${currentFilterName}`;
+        showToast(isRapid ? 'Captura rápida · Nitidez HD' : (usedFrontFlash ? 'Flash frontal + Motor HD · Foto capturada' : 'Foto capturada · Toca la miniatura'));
+      }
+
+      aiEraseTargetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-erase-target');
+          aiEraseTargetBtns.forEach((b) => {
+            b.classList.remove('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+            b.classList.add('bg-dark-surface-container-high', 'text-dark-on-surface', 'border-dark-outline-variant');
+          });
+          btn.classList.add('bg-dark-primary', 'text-dark-on-primary', 'border-dark-primary');
+          btn.classList.remove('bg-dark-surface-container-high', 'text-dark-on-surface', 'border-dark-outline-variant');
+
+          aiEraseStatusText.textContent = `IA Nativa · ${target} eliminado`;
+          aiEraseStatusPill.hidden = false;
+          aiEraseUndoBtn.hidden = false;
+          previewModalImg.style.filter = [originalCapturedFilter, 'contrast(1.04) brightness(1.02)'].filter(Boolean).join(' ');
+          showToast(`Borrado IA: ${target} eliminado`);
+        });
+      });
+
+      aiEraseUndoBtn.addEventListener('click', () => {
+        resetAiEraseState();
+        previewModalImg.style.filter = originalCapturedFilter;
+        showToast('Borrado IA deshecho');
+      });
+
+      shutterBtn.addEventListener('click', () => performCapture(false));
+      rapidCaptureBtn.addEventListener('click', () => performCapture(true));
+
+      recentCaptureBtn.addEventListener('click', () => {
+        if (!hasCapturedPhoto) {
+          showToast('Sin capturas aún · Toma una foto');
+          return;
+        }
+        capturePreviewModal.hidden = false;
+      });
+
+      closePreviewBtn.addEventListener('click', () => {
+        capturePreviewModal.hidden = true;
+      });
+
+      deleteCaptureBtn.addEventListener('click', () => {
+        capturePreviewModal.hidden = true;
+        pendingCapture = false;
+        hasCapturedPhoto = false;
+        capturePendingDot.hidden = true;
+        recentCaptureImg.hidden = true;
+        recentCaptureImg.src = '';
+        recentCaptureImg.style.filter = '';
+        recentCapturePlaceholder.hidden = false;
+        resetAiEraseState();
+        showToast('Foto eliminada');
+      });
+
+      saveCaptureBtn.addEventListener('click', () => {
+        capturePreviewModal.hidden = true;
+        pendingCapture = false;
+        capturePendingDot.hidden = true;
+        showToast('Guardada en galería');
+      });
+
+      // Draggable Floating Shooting Mode Bar with Dynamic Horizontal / Vertical Snapping
+      const cameraShell = document.getElementById('camera-shell');
+      const modeBarHomeSlot = document.getElementById('mode-bar-home-slot');
+      const floatingModeBar = document.getElementById('floating-mode-bar');
+      const floatingModeList = document.getElementById('floating-mode-list');
+      const modeBarDragHandle = document.getElementById('mode-bar-drag-handle');
+
+      let isDraggingModeBar = false;
+      let hasMovedModeBar = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let barOffsetX = 0;
+      let barOffsetY = 0;
+      let suppressNextClick = false;
+
+      function applyModeBarOrientation(vertical) {
+        if (vertical) {
+          floatingModeBar.classList.remove('rounded-full', 'px-gutter-sm', 'py-gutter-xs');
+          floatingModeBar.classList.add('flex-col', 'rounded-xl', 'p-gutter-xs');
+          floatingModeList.classList.remove('gap-gutter-sm', 'overflow-x-auto');
+          floatingModeList.classList.add('flex-col', 'gap-gutter-xs', 'items-stretch');
+          modeBarDragHandle.style.transform = 'rotate(90deg)';
+        } else {
+          floatingModeBar.classList.remove('flex-col', 'rounded-xl', 'p-gutter-xs');
+          floatingModeBar.classList.add('rounded-full', 'px-gutter-sm', 'py-gutter-xs');
+          floatingModeList.classList.remove('flex-col', 'gap-gutter-xs', 'items-stretch');
+          floatingModeList.classList.add('gap-gutter-sm', 'overflow-x-auto');
+          modeBarDragHandle.style.transform = '';
+        }
+      }
+
+      function detachModeBarAt(left, top) {
+        if (floatingModeBar.parentElement !== cameraShell) {
+          cameraShell.appendChild(floatingModeBar);
+        }
+        floatingModeBar.style.position = 'absolute';
+        floatingModeBar.style.zIndex = '25';
+        floatingModeBar.style.left = left + 'px';
+        floatingModeBar.style.top = top + 'px';
+        floatingModeBar.style.margin = '0';
+      }
+
+      function resetModeBarHome() {
+        applyModeBarOrientation(false);
+        floatingModeBar.style.position = '';
+        floatingModeBar.style.zIndex = '';
+        floatingModeBar.style.left = '';
+        floatingModeBar.style.top = '';
+        floatingModeBar.style.transition = '';
+        modeBarHomeSlot.appendChild(floatingModeBar);
+      }
+
+      floatingModeBar.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const shellRect = cameraShell.getBoundingClientRect();
+        const barRect = floatingModeBar.getBoundingClientRect();
+        isDraggingModeBar = true;
+        hasMovedModeBar = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        barOffsetX = e.clientX - barRect.left;
+        barOffsetY = e.clientY - barRect.top;
+        floatingModeBar.style.transition = 'none';
+        floatingModeBar.setPointerCapture(e.pointerId);
+      });
+
+      floatingModeBar.addEventListener('pointermove', (e) => {
+        if (!isDraggingModeBar) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        if (!hasMovedModeBar && Math.hypot(dx, dy) < 6) return;
+        hasMovedModeBar = true;
+
+        const shellRect = cameraShell.getBoundingClientRect();
+        const nextLeft = e.clientX - shellRect.left - barOffsetX;
+        const nextTop = e.clientY - shellRect.top - barOffsetY;
+
+        const centerX = nextLeft + floatingModeBar.offsetWidth / 2;
+        const centerY = nextTop + floatingModeBar.offsetHeight / 2;
+        const nearSideEdge = (centerX < shellRect.width * 0.28 || centerX > shellRect.width * 0.72) && centerY > 88 && centerY < shellRect.height - 140;
+
+        applyModeBarOrientation(nearSideEdge);
+
+        const maxLeft = Math.max(12, shellRect.width - floatingModeBar.offsetWidth - 12);
+        const maxTop = Math.max(64, shellRect.height - floatingModeBar.offsetHeight - 16);
+        const clampedLeft = Math.min(Math.max(12, nextLeft), maxLeft);
+        const clampedTop = Math.min(Math.max(64, nextTop), maxTop);
+
+        detachModeBarAt(clampedLeft, clampedTop);
+      });
+
+      function endModeBarDrag(e) {
+        if (!isDraggingModeBar) return;
+        isDraggingModeBar = false;
+        if (floatingModeBar.hasPointerCapture && floatingModeBar.hasPointerCapture(e.pointerId)) {
+          floatingModeBar.releasePointerCapture(e.pointerId);
+        }
+        if (!hasMovedModeBar) return;
+        suppressNextClick = true;
+        setTimeout(() => { suppressNextClick = false; }, 60);
+
+        const shellRect = cameraShell.getBoundingClientRect();
+        const barRect = floatingModeBar.getBoundingClientRect();
+        const centerX = (barRect.left - shellRect.left) + barRect.width / 2;
+        const centerY = (barRect.top - shellRect.top) + barRect.height / 2;
+        const nearSideEdge = (centerX < shellRect.width * 0.3 || centerX > shellRect.width * 0.7) && centerY > 88 && centerY < shellRect.height - 140;
+
+        applyModeBarOrientation(nearSideEdge);
+        floatingModeBar.style.transition = 'left 200ms cubic-bezier(0.22, 1, 0.36, 1), top 200ms cubic-bezier(0.22, 1, 0.36, 1)';
+
+        if (nearSideEdge) {
+          const snapLeft = centerX < shellRect.width / 2 ? 12 : Math.max(12, shellRect.width - floatingModeBar.offsetWidth - 12);
+          const maxTop = Math.max(72, shellRect.height - floatingModeBar.offsetHeight - 108);
+          const snapTop = Math.min(Math.max(72, barRect.top - shellRect.top), maxTop);
+          detachModeBarAt(snapLeft, snapTop);
+        } else {
+          const snapLeft = Math.max(12, (shellRect.width - floatingModeBar.offsetWidth) / 2);
+          const maxTop = Math.max(64, shellRect.height - floatingModeBar.offsetHeight - 16);
+          const snapTop = Math.min(Math.max(64, barRect.top - shellRect.top), maxTop);
+          detachModeBarAt(snapLeft, snapTop);
+        }
+      }
+
+      floatingModeBar.addEventListener('pointerup', endModeBarDrag);
+      floatingModeBar.addEventListener('pointercancel', endModeBarDrag);
+      floatingModeBar.addEventListener('click', (e) => {
+        if (suppressNextClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      modeBarDragHandle.addEventListener('dblclick', resetModeBarHome);
+
+      // Discreet Virtual Horizon live tilt response
+      const horizonLevelLine = document.getElementById('horizon-level-line');
+      if (horizonLevelLine && window.DeviceOrientationEvent) {
+        window.addEventListener('deviceorientation', (e) => {
+          if (typeof e.gamma !== 'number') return;
+          const clampedTilt = Math.max(-25, Math.min(25, e.gamma));
+          const isLevel = Math.abs(clampedTilt) < 1.5;
+          horizonLevelLine.style.transform = `rotate(${isLevel ? 0 : -clampedTilt}deg)`;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
